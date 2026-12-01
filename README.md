@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION116-BOOT**
+Versione attuale: **build-SESSION117-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Ritocchi (S117)**: card obiettivo in Home solo con i dati (tolte figure e foto, che restano in Progressi); in Altro AI Coach e Lista della spesa compaiono solo con l'alimentazione attiva (con la dieta spenta il Coach è nella barra in basso).
 - **Pulizia (S116)**: le sessioni dalla 102 in poi non avvolgono più `render` una dentro l'altra (13 involucri). C'è un solo aggancio, installato nel blocco S102: le funzioni da eseguire prima del disegno vanno in `window.__preRender`, quelle dopo in `window.__postRender` (eseguite in ordine, ognuna protetta da try/catch). **Per le nuove sessioni usare questi due elenchi invece di avvolgere `render`.** Tolte anche frasi del coach non più usate.
 - **Obiettivo in Home (S115)**: la card «Progresso obiettivo» diventa «Il tuo obiettivo» (`__goalCard`): kg mancanti, % fatta, partenza → oggi → obiettivo, stima della data al ritmo delle ultime 3 settimane (o data obiettivo), prima e ultima foto progressi affiancate oppure le figure oggi/obiettivo (livelli salvati dalla registrazione in `ST.p.figNow/figGoal`, altrimenti stimati da BMI). Tocco → Progressi › Corpo.
 - **Correzione chat coach (S114)**: le pillole del Coach sostituiscono solo la riga delle linguette (prima, nella Chat, sparivano anche messaggi e campo di testo); con la barra in basso l'altezza della chat si riduce perché il campo resti visibile.

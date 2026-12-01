@@ -16,4 +16,5 @@ w.toggleDrawer();more().querySelector('.mo-x').click();T('✕ chiude',!more());
 w.toggleDrawer();more().querySelector('.mo-me').click();T('profilo in alto → Profilo',w.ST.tab==='profile'&&!more());
 let s=0;w.openSearch=()=>{s=1;};w.toggleDrawer();more().querySelector('.mo-srch').click();T('cerca una funzione',s===1&&!more());
 w.ST.lang='en';w.toggleDrawer();T('EN',/MORE/.test(more().textContent)&&/Shopping list/.test(more().textContent));w.__moreClose();w.ST.lang='it';
+w.ST.p.nutritionOff=true;w.toggleDrawer();T('dieta spenta: niente Coach né spesa in Altro',!/AI Coach/.test(more().textContent)&&!/Lista della spesa/.test(more().textContent)&&/Configurazione/.test(more().textContent));w.__moreClose();w.ST.p.nutritionOff=false;w.toggleDrawer();T('dieta accesa: Coach in Altro',/AI Coach/.test(more().textContent));w.__moreClose();
 console.log('feat110  ok='+ok+' fail='+fail);process.exit(fail?1:0);
