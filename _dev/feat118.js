@@ -1,0 +1,22 @@
+const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';const src=fs.readFileSync(file,'utf8');let ok=0,fail=0;
+const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
+T('versione S118+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=118);
+const w=require('./harness_lib')(file);w.saveU=()=>Promise.resolve(true);w.save=()=>Promise.resolve();w.saveBg=()=>{};const D=w.document;
+try{w.localStorage.setItem('ft_news_seen_v','999');}catch(_){}
+w.ST.aWo=null;w.ST.sheet=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;w.ST.p.sessions=3;w.ST.p.nutritionOff=false;w.ST.medals={};
+const mo=w.eval('currentDateStr').slice(0,7),d=(n)=>mo+'-'+String(n).padStart(2,'0');
+w.ST.wLog=[];w.ST.h=[];w.ST.water={};w.ST.life={};
+let C=w.__challenges();T('sfide create dal piano',C.length===5&&C[0].id==='wo'&&C[0].max===12&&C.every(c=>c.v===0&&!c.done),C.map(c=>c.id+':'+c.max).join(','));
+w.ST.p.nutritionOff=true;T('dieta spenta: niente sfida calorie',!w.__challenges().some(c=>c.id==='kcal'));w.ST.p.nutritionOff=false;
+for(let i=1;i<=8;i++)w.ST.h.push({d:d(i),w:80});w.ST.wLog=[{d:d(1)},{d:d(2),isRest:true}];
+C=w.__challenges();T('conta pesate e allenamenti del mese (non i riposi)',C.find(c=>c.id==='weigh').done&&C.find(c=>c.id==='wo').v===1);
+w.ST.tab='home';w.render();const hc=D.getElementById('homeCh');
+T('riga in Home sotto la griglia',!!hc&&D.getElementById('home-kpi').nextElementSibling===hc&&/1\/5 completate/.test(hc.textContent),hc&&hc.textContent);
+T('medaglia assegnata e avviso',!!w.ST.medals[mo+':weigh']&&!!D.getElementById('chToast'));
+D.getElementById('chToast').remove();w.render();T('avviso una volta sola',!D.getElementById('chToast'));
+hc.click();const ov=D.getElementById('qeOv');T('dettaglio sfide',!!ov&&ov.querySelectorAll('.ch-r').length===5&&/Medaglie totali/.test(ov.textContent)&&ov.querySelectorAll('.ch-r.ok').length===1);w.__qeClose();
+let shared='';w.navigator.share=(o)=>{shared=o.text;return Promise.resolve();};w.ST.sheetData={woName:'PETTO',dur:50,vol:3000,kcal:300,prCount:0};w.__woShare();
+T('condividi: senza canvas resta il testo',/PETTO/.test(shared));
+T('immagini: allenamento e prima/dopo',typeof w.__ppShare==='function'&&/1080/.test(src)&&/prima-dopo\.png/.test(src));
+w.ST.lang='en';w.render();T('EN',/Challenges for/.test(D.getElementById('homeCh').textContent));
+console.log('feat118  ok='+ok+' fail='+fail);process.exit(fail?1:0);

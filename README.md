@@ -5,11 +5,13 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION117-BOOT**
+Versione attuale: **build-SESSION118-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Sfide del mese (S118)**: `__challenges(mese)` crea le sfide dal piano (allenamenti = 4 × sessioni, passi = 20 × obiettivo giornaliero, 20 giorni con 8 bicchieri, 8 pesate, 15 giorni nelle calorie ±10% se la dieta è attiva). Riga in Home sotto la griglia OGGI (`#homeCh`), dettaglio in finestrella; medaglie in `ST.medals["AAAA-MM:id"]` con avviso una volta sola.
+- **Immagini da condividere (S118)**: 1080×1920 disegnate su canvas: fine allenamento (`__woShare`, se il canvas manca resta il testo) e prima/dopo dalle foto progressi (`__ppShare`). Condivisione di iPhone con file, altrimenti download.
 - **Ritocchi (S117)**: card obiettivo in Home solo con i dati (tolte figure e foto, che restano in Progressi); in Altro AI Coach e Lista della spesa compaiono solo con l'alimentazione attiva (con la dieta spenta il Coach è nella barra in basso).
 - **Pulizia (S116)**: le sessioni dalla 102 in poi non avvolgono più `render` una dentro l'altra (13 involucri). C'è un solo aggancio, installato nel blocco S102: le funzioni da eseguire prima del disegno vanno in `window.__preRender`, quelle dopo in `window.__postRender` (eseguite in ordine, ognuna protetta da try/catch). **Per le nuove sessioni usare questi due elenchi invece di avvolgere `render`.** Tolte anche frasi del coach non più usate.
 - **Obiettivo in Home (S115)**: la card «Progresso obiettivo» diventa «Il tuo obiettivo» (`__goalCard`): kg mancanti, % fatta, partenza → oggi → obiettivo, stima della data al ritmo delle ultime 3 settimane (o data obiettivo), prima e ultima foto progressi affiancate oppure le figure oggi/obiettivo (livelli salvati dalla registrazione in `ST.p.figNow/figGoal`, altrimenti stimati da BMI). Tocco → Progressi › Corpo.
