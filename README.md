@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION113-BOOT**
+Versione attuale: **build-SESSION114-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Correzione chat coach (S114)**: le pillole del Coach sostituiscono solo la riga delle linguette (prima, nella Chat, sparivano anche messaggi e campo di testo); con la barra in basso l'altezza della chat si riduce perché il campo resti visibile.
 - **Riordino (S113)**: Allenati con la scheda di oggi in cima e le altre subito sotto (mappa dei muscoli in fondo, tolta la riga del titolo doppio); Profilo a pillole Account · Privacy · Novità · Elimina account (`ST.pfView`); in Home l'intestazione saluta ("Buongiorno, Nome") invece di ripetere peso e chili mancanti; in Progressi › Allenamenti senza dati resta solo "Nessun dato".
 - **Tour nuovo (S113)**: `getTourSteps` riscritto in 7 passi sulla nuova struttura (Benvenuto, Home, Allenati, Dieta, Progressi, Altro, il piano si adatta).
 - **Tabella delle serie (S112)**: negli esercizi di forza i pallini delle serie diventano una tabella (`__setTable`): serie fatte con peso × ripetizioni e ✓, quella di adesso evidenziata, le successive con il peso consigliato. I valori di ogni serie si salvano in `ST.setLog[data][esercizio]` (ultimi 14 giorni).
