@@ -1,0 +1,21 @@
+const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';const src=fs.readFileSync(file,'utf8');let ok=0,fail=0;
+const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
+T('versione S121+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=121);
+const w=require('./harness_lib')(file);w.saveU=()=>Promise.resolve(true);w.save=()=>Promise.resolve();w.saveBg=()=>{};const D=w.document;
+try{w.localStorage.setItem('ft_news_seen_v','999');}catch(_){}
+w.ST.aWo=null;w.ST.sheet=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;
+const day=(n)=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+w.ST.p.s=88;w.ST.p.g=80;w.ST.p.t='cut';w.ST.h=[{d:day(30),w:88},{d:day(0),w:84.9}];w.ST.wLog=[{d:day(5),woId:'A',vol:2800,kcal:300,dur:50,isRest:false},{d:day(1),woId:'A',vol:3000,kcal:300,dur:50,isRest:false}];w.ST.measures={};
+const ks=()=>[...D.querySelectorAll('.content .wrap > *')].filter(c=>c.style.display!=='none'),has=(re)=>ks().some(c=>re.test(c.textContent.slice(0,150)));
+w.ST.tab='body';w.ST.bodyView='body';w.render();
+T('4 sezioni',D.querySelectorAll('#pgx .pgx-seg button').length===4&&/Corpo.*Allenamenti.*Record.*Calendario/.test(D.querySelector('#pgx .pgx-seg').textContent));
+const h=D.getElementById('bodyHero');T('Corpo: peso di oggi grande in alto',!!h&&ks()[1]===h&&/84,9/.test(h.textContent)&&/3,1 kg dall'inizio/.test(h.textContent)&&/4,9 kg al traguardo/.test(h.textContent));
+T('niente più riquadri piccoli né volume né "Statistiche Pro"',!has(/KG PERSI/)&&!has(/VOLUME ALLENAMENTI/)&&!has(/Vedi Statistiche Pro/));
+T('foto dopo il grafico del peso',(()=>{const k=ks(),i=k.findIndex(c=>/PESO CORPOREO/.test(c.textContent.slice(0,60)));return i>0&&k[i+1]&&k[i+1].id==='ppCard';})());
+const m=D.getElementById('bodyMeas');T('misure: una riga',!!m&&/Misure/.test(m.textContent)&&!has(/TREND MISURE/));
+m.click();T('riga misure → pagina misure con "torna"',w.ST.tab==='measures'&&!!D.getElementById('pgBack'));
+D.getElementById('pgBack').click();T('torna a Corpo',w.ST.tab==='body'&&(w.ST.bodyView||'body')==='body');
+w.__pgGo(1);T('Allenamenti: volume e confronto',has(/VOLUME ALLENAMENTI/)&&!!D.getElementById('woCompare'));
+D.getElementById('woCompare').click();T('confronto con "torna ad Allenamenti"',w.ST.tab==='stats'&&w.ST.statsView==='compare'&&/Torna ad Allenamenti/.test(D.getElementById('pgBack').textContent));
+w.ST.lang='en';w.ST.tab='body';w.ST.bodyView='body';w.render();T('EN',/WEIGHT TODAY/.test(D.getElementById('bodyHero').textContent));
+console.log('feat121  ok='+ok+' fail='+fail);process.exit(fail?1:0);
