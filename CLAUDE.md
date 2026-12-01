@@ -15,3 +15,4 @@
   - l'app viene sospesa in background.
 - Le patch nei template: il sorgente contiene sequenze `\n` letterali e `\x3c!--` dentro i template. Attenzione agli apostrofi nelle stringhe tra apici singoli.
 - Commit con messaggio in italiano che descrive le modifiche.
+- Dalla S116: per agire prima/dopo il disegno della pagina NON avvolgere `render`; aggiungi una funzione a `window.__preRender` o `window.__postRender`.
