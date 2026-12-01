@@ -17,7 +17,7 @@ set('2027-06-01',[{d:'2026-10-22',w:91.0},{d:'2026-11-05',w:90.1}]);a=card('home
 // nessun obiettivo con data: messaggio motivazionale nello stesso stile, verde
 w.ST.p.targetD=null;a=card('home');T('senza data obiettivo: messaggio del coach, stesso stile, verde',a.n===1&&/var\(--gre\)/.test(a.c.getAttribute('style'))&&/Marcello/.test(a.c.textContent));
 // intestazioni stile Condividi
-for(const tb of ['work','stats','coach','set','profile']){w.ST.tab=tb;w.render();T('intestazione colorata in '+tb,!!app().querySelector('.pg-hero .pg-ico')&&!!app().querySelector('.pg-hero .pg-tt'));}
+for(const tb of ['work','stats','coach','set','profile']){w.ST.tab=tb;w.render();T('intestazione in '+tb,!!app().querySelector('.pg-hero .pg-tt'));}
 w.ST.tab='home';w.render();T('Home senza intestazione extra',!app().querySelector('.pg-hero'));
 w.ST.tab='set';w.render();T('navigazione rapida a riquadri colorati (Configurazione)',app().querySelectorAll('.qnav .qtile').length>=7);
 w.ST.tab='profile';w.render();T('navigazione rapida a riquadri colorati (Profilo)',app().querySelectorAll('.qnav .qtile').length>=5);

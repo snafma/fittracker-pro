@@ -5,11 +5,13 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION105-BOOT**
+Versione attuale: **build-SESSION106-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Progressi unico (S106)**: Progressi (`body`), Misure (`measures`) e Statistiche PRO (`stats`) sono una sola voce di menu. Intestazione "PROGRESSI" con pillole Corpo · Misure · Allenamenti · Confronta · Record · Calendario (`__pgGo`); spariscono dal menu Statistiche PRO e Misure e le linguette interne delle statistiche. I vecchi collegamenti (`ST.tab='stats'`, `'measures'`) continuano a funzionare.
+- **Intestazioni (S106)**: tutte le pagine hanno il titolo grande e pulito (niente riquadro colorato né icona).
 - **Home senza doppioni (S105)**: tolti "Inserimento rapido" e "Oggi in numeri" (resta solo il pulsante Sport outdoor). Un'unica griglia **OGGI** (`__homeGrid`, id `home-kpi`): peso, kcal mangiate (o settimana se la dieta è spenta), kcal bruciate (→ Statistiche), acqua (+ diretto), passi, sonno. Il tocco apre una finestrella (`__qe`) con un solo campo grande che usa `quickLogW/P/S` e `logWater`. Ordine: intestazione, coach, card di oggi, griglia, sport, obiettivo, composizione.
 - **Stile unico (S105)**: pulsanti principali a pillola con testo pieno, card piatte (senza ombre e sfumature), finestre con angoli più morbidi.
 - **Foto progressi (S104)**: card in Progressi; foto ridotte a 900 px (jpeg) e salvate solo sul telefono in IndexedDB (`ft_photos`, una per utente), mai su Firebase. Confronto prima/dopo con data, peso del giorno e differenza; si scelgono due foto toccando le miniature; si eliminano con 🗑.

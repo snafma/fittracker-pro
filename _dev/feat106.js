@@ -1,0 +1,20 @@
+const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';const src=fs.readFileSync(file,'utf8');let ok=0,fail=0;
+const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
+T('versione S106+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=106);
+const w=require('./harness_lib')(file);w.saveU=()=>Promise.resolve(true);w.save=()=>Promise.resolve();w.saveBg=()=>{};const D=w.document,app=()=>D.getElementById('app');
+try{w.localStorage.setItem('ft_news_seen_v','999');}catch(_){}
+w.ST.aWo=null;w.ST.sheet=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;
+w.ST.tab='home';w.render();const items=[...D.querySelectorAll('.drawer .dni')].map(d=>d.getAttribute('onclick'));
+T('menu: una sola voce Progressi',items.some(x=>/'body'/.test(x))&&!items.some(x=>/'stats'|'measures'/.test(x)),items.join(' '));
+w.ST.tab='body';w.render();const seg=()=>[...D.querySelectorAll('#pgx .pgx-seg button')];
+T('Progressi: intestazione e 6 pillole',!!D.getElementById('pgx')&&/PROGRESSI/.test(D.getElementById('pgx').textContent)&&seg().length===6&&seg()[0].classList.contains('on'));
+T('nessuna intestazione doppia',D.querySelectorAll('.content .wrap .pg-hero').length===1&&!/BODY ANALYTICS/.test(app().textContent));
+w.__pgGo(1);T('Misure',w.ST.tab==='measures'&&seg()[1].classList.contains('on')&&!!D.getElementById('pgx'));
+w.__pgGo(2);T('Allenamenti = statistiche',w.ST.tab==='stats'&&w.ST.statsView==='overview'&&seg()[2].classList.contains('on'));
+T('linguette interne delle statistiche tolte',![...D.querySelectorAll('.content .wrap > div')].some(c=>/position:\s*sticky/.test(c.getAttribute('style')||'')&&/Panoramica/.test(c.textContent)));
+w.__pgGo(4);T('Record = 1RM',w.ST.statsView==='calc1rm'&&seg()[4].classList.contains('on'));
+w.__pgGo(5);T('Calendario',w.ST.statsView==='calendar'&&seg()[5].classList.contains('on'));
+w.ST.tab='stats';w.ST.statsView='compare';w.render();T('vecchi collegamenti funzionano',seg()[3].classList.contains('on'));
+w.ST.lang='en';w.render();T('EN',/PROGRESS/.test(D.getElementById('pgx').textContent)&&/Records/.test(D.getElementById('pgx').textContent));w.ST.lang='it';
+w.ST.tab='set';w.render();T('altre pagine: nessuna barra Progressi',!D.getElementById('pgx'));
+console.log('feat106  ok='+ok+' fail='+fail);process.exit(fail?1:0);
