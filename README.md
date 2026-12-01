@@ -5,11 +5,14 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION103-BOOT**
+Versione attuale: **build-SESSION104-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Foto progressi (S104)**: card in Progressi; foto ridotte a 900 px (jpeg) e salvate solo sul telefono in IndexedDB (`ft_photos`, una per utente), mai su Firebase. Confronto prima/dopo con data, peso del giorno e differenza; si scelgono due foto toccando le miniature; si eliminano con 🗑.
+- **Dolori sulla figura (S104)**: nella finestra "Segnala infortunio" una figura con i punti toccabili (spalle, gomiti, polsi, schiena, ginocchia, caviglie) e cosa viene tolto dal piano.
+- **Fine allenamento (S104)**: settimana a pallini (fatti / previsti) e "Condividi l'allenamento" (condivisione di iPhone o testo copiato).
 - **Giornata no (S103)**: tasto in Home sotto la card di oggi (`ST.lightDay`): una serie in meno sugli esercizi di forza, carichi suggeriti −15%; le serie registrate quel giorno sono marcate `dl` e non contano per la progressione (come lo scarico).
 - **Mappa dei muscoli (S103)**: in Allenamento, figura davanti/dietro con i gruppi allenati negli ultimi 7 giorni (arancio = in recupero, ieri/oggi; lime = allenato e pronto; grigio = da allenare), da `ST.wHistory` e `EX[id].cat`.
 - **Adattamento visibile (S103)**: il riepilogo della domenica aggiunge «Ho cambiato il piano: ±kcal e ±cardio. Motivo: …» (da `analyze`), oppure «Il piano resta uguale».
