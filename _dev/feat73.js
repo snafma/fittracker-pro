@@ -23,5 +23,5 @@ const src=require('fs').readFileSync(file,'utf8');
 T('card più tonde (24px)',/\.card\{[^}]*border-radius:24px/.test(src));
 T('raggi in linea ammorbiditi',/\[style\*="border-radius:8px;"\][^{]*\{border-radius:12px!important\}/.test(src));
 T('font di sistema iOS',/--font:-apple-system/.test(src)&&!/font-family:'DM Sans',sans-serif/.test(src));
-w.ST.lang='en';T('tour EN polpacci',w.getTourSteps().some(s=>/calves/.test(s.body)));
+w.ST.lang='en';T('tour EN',w.getTourSteps().some(s=>/guided timer/.test(s.body)));
 process.exit(0);

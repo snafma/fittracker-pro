@@ -13,7 +13,7 @@ let t=w.document.getElementById('app').textContent;
 T('banner sonno usa il sonno di OGGI (8h, non le 4h di ieri)', !/dormito.{0,20}4|sonno.{0,40}4h|4h.{0,30}sonno/i.test(t)||!t.includes('4h'));
 // 3 peso 2 decimali
 w.ST.h=[{d:D(20),w:88.37},{d:today,w:86.45}];w.render();t=w.document.getElementById('app').textContent;
-T('home mostra 86.45 (non 86.5)', t.includes('86.45')&&!/86\.5\b/.test(t));
+T('home mostra 86.45 (non 86.5)', /86[.,]45/.test(t)&&!/86[.,]5\b/.test(t));
 T('parseKg accetta virgola', w.parseKg('82,45')===82.45);
 T('parseKg rifiuta 3 decimali', isNaN(w.parseKg('82.456')));
 T('parseKg rifiuta fuori range', isNaN(w.parseKg('25')));

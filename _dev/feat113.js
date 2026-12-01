@@ -1,0 +1,21 @@
+const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';const src=fs.readFileSync(file,'utf8');let ok=0,fail=0;
+const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
+T('versione S113+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=113);
+const w=require('./harness_lib')(file);w.saveU=()=>Promise.resolve(true);w.save=()=>Promise.resolve();w.saveBg=()=>{};const D=w.document,app=()=>D.getElementById('app');
+try{w.localStorage.setItem('ft_news_seen_v','999');}catch(_){}
+w.ST.aWo=null;w.ST.sheet=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;
+const ks=()=>[...D.querySelectorAll('.content .wrap > *')].filter(c=>c.style.display!=='none');
+w.ST.tab='work';w.render();let k=ks();
+T('Allenati: la scheda di oggi subito sotto il titolo',k[0].classList.contains('pg-hero')&&/TOCCA A TE OGGI/.test(k[1].textContent.slice(0,60)));
+T('poi le altre schede',/esercizi/.test(k[2].textContent)&&!!k[2].querySelector('[onclick*="startWo("]'));
+T('mappa dei muscoli in fondo',k.indexOf(D.getElementById('muscleMap'))>k.length-4);
+T('niente titolo doppio',!k.some(c=>c.classList.contains('r')&&/^ALLENAMENTO/.test(c.textContent.trim())));
+w.ST.tab='profile';w.ST.pfView=null;w.render();const ps=()=>[...D.querySelectorAll('.ps-x button')];
+T('Profilo: pillole',ps().length===4&&ps()[0].classList.contains('on')&&/Account/.test(ps()[0].textContent));
+T('Account visibile, privacy e novità nascoste',D.getElementById('pf-account').style.display!=='none'&&D.getElementById('pf-privacy').style.display==='none'&&D.getElementById('pf-news').style.display==='none'&&D.querySelector('.qnav').style.display==='none');
+w.__pfGo('news');T('Novità',D.getElementById('pf-news').style.display!=='none'&&D.getElementById('pf-account').style.display==='none');
+w.ST.tab='home';w.render();const h=D.querySelector('.hm-hi');T('Home: saluto al posto del peso ripetuto',!!h&&/(BUONGIORNO|CIAO|BUONASERA)/.test(h.textContent)&&!/mancanti/.test(D.querySelector('.content .wrap').firstElementChild.textContent));
+w.ST.tab='body';w.ST.bodyView='wo';w.ST.wLog=[];w.render();T('Allenamenti senza dati: un solo messaggio',/Nessun dato/.test(app().textContent)&&!ks().some(c=>/STATISTICHE AVANZATE/.test(c.textContent.slice(0,80))));
+const s=w.getTourSteps();T('tour nuovo: 7 passi sulla nuova app',s.length===7&&/Home, Allenati, Dieta, Progressi e Altro/.test(s[0].body)&&/Giornata no/.test(s[1].body));
+w.ST.lang='en';T('tour EN',/Train, Diet, Progress and More/.test(w.getTourSteps()[0].body));w.ST.lang='it';
+console.log('feat113  ok='+ok+' fail='+fail);process.exit(fail?1:0);

@@ -8,7 +8,7 @@ const vis=(re)=>[...D.querySelectorAll('.content .wrap > *')].some(c=>c.style.di
 const seg=()=>[...D.querySelectorAll('#pgx .pgx-seg button')];
 w.ST.tab='body';w.ST.bodyView=null;w.render();
 T('Corpo: peso e composizione, niente calendario né statistiche',vis(/COMPOSIZIONE/)&&!vis(/Tap su un giorno futuro/)&&!vis(/STATISTICHE AVANZATE/)&&seg()[0].classList.contains('on'));
-w.__pgGo(2);T('Allenamenti: statistiche e diario, niente composizione',w.ST.tab==='body'&&w.ST.bodyView==='wo'&&vis(/STATISTICHE AVANZATE/)&&!vis(/COMPOSIZIONE/)&&!!D.getElementById('woStats')&&seg()[2].classList.contains('on'));
+w.ST.wLog=[{d:w.eval('currentDateStr'),woId:'A',vol:3000,kcal:300,dur:50,isRest:false}];w.__pgGo(2);T('Allenamenti: statistiche e diario, niente composizione',w.ST.tab==='body'&&w.ST.bodyView==='wo'&&vis(/STATISTICHE AVANZATE/)&&!vis(/COMPOSIZIONE/)&&!!D.getElementById('woStats')&&seg()[2].classList.contains('on'));
 w.__pgGo(5);T('Calendario: solo il calendario',w.ST.bodyView==='cal'&&vis(/Tap su un giorno futuro/)&&!vis(/COMPOSIZIONE/)&&!vis(/STATISTICHE AVANZATE/)&&seg()[5].classList.contains('on'));
 w.__pgGo(4);T('Record resta nelle statistiche',w.ST.tab==='stats'&&w.ST.statsView==='calc1rm'&&seg()[4].classList.contains('on'));
 w.ST.tab='stats';w.ST.statsView='overview';w.render();T('vecchio collegamento "statistiche" → Allenamenti',w.ST.tab==='body'&&w.ST.bodyView==='wo'&&seg()[2].classList.contains('on'));
