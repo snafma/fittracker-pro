@@ -11,7 +11,7 @@ T('Home evidenziata',btn()[0].classList.contains('on'));
 btn()[1].click();T('Allenati',w.ST.tab==='work'&&btn()[1].classList.contains('on'));
 btn()[3].click();T('Progressi',w.ST.tab==='body'&&btn()[3].classList.contains('on'));
 w.ST.tab='stats';w.render();T('Statistiche = Progressi evidenziato',btn()[3].classList.contains('on'));
-btn()[4].click();T('Altro apre il menu',!!w.drawerOpen);w.drawerOpen=false;
+btn()[4].click();T('Altro apre il menu',!!D.getElementById('ftMore'));w.__moreClose();
 w.ST.aWo='A';w.ST.woPhase='ready';w.ST.step=0;w.render();T('durante l\'allenamento: niente barra',!bar()&&!D.body.classList.contains('has-tab'));w.ST.aWo=null;w.ST.woPhase=null;w.ST.woPaused=null;w.ST.liveWo=null;
 w.ST.p.nutritionOff=true;w.ST.tab='home';w.render();T('dieta spenta: Coach al posto di Dieta',/Coach/.test(bar().textContent)&&!/Dieta/.test(bar().textContent));w.ST.p.nutritionOff=false;
 const U=w.AU.user;w.AU.user=null;w.__authSettled=true;w.AU.tab='login';w.render();T('senza accesso: niente barra',!bar());w.AU.user=U;
