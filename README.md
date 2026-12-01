@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION108-BOOT**
+Versione attuale: **build-SESSION109-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Correzioni (S109)**: titoli delle pagine senza a capo a metà parola; schede in Allenamento con la durata sempre indicata (prima "undefined min" se mancava).
 - **Dieta stile app di alimentazione (S108)**: il "Bilancio del giorno" diventa un anello (`__dietSummary`: kcal rimaste al centro, mangiate e obiettivo ai lati, barre di proteine/carboidrati/grassi da `ST.nutri[d]` e `calcMacrosForToday`). "Menu della giornata" → "PASTI DI OGGI": ogni pasto è compatto con una riga riassuntiva (piatto scelto e kcal), aperto solo quello dell'ora (`__mlOpen`, `__mlToggle`), il pasto fatto si chiude da solo. Ordine: riepilogo, pasti, aggiungi cibo, sgarro, settimana, come calcoliamo. "I tuoi soliti": i primi 3 + "Mostra altri".
 - **Ritocchi (S108)**: con la barra in basso la barra in alto non ripete il titolo e non mostra il ☰; titoli lunghi che si adattano allo schermo; in Allenamento niente titolo doppio; mappa muscoli con una sola freccia.
 - **Barra in basso (S107)**: `#ftTab` fuori da `#app`, ridisegnata a ogni render: Home · Allenati · Dieta (Coach se la dieta è spenta) · Progressi · Altro (apre il menu laterale). Nascosta durante l'allenamento, nella registrazione e con la tastiera aperta; i messaggi a comparsa in basso vengono alzati sopra la barra.
