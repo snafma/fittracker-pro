@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION111-BOOT**
+Versione attuale: **build-SESSION112-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Tabella delle serie (S112)**: negli esercizi di forza i pallini delle serie diventano una tabella (`__setTable`): serie fatte con peso × ripetizioni e ✓, quella di adesso evidenziata, le successive con il peso consigliato. I valori di ogni serie si salvano in `ST.setLog[data][esercizio]` (ultimi 14 giorni).
 - **Progressi senza doppioni (S111)**: le pillole Corpo, Allenamenti e Calendario usano la stessa pagina (`ST.tab='body'`, `ST.bodyView` = body / wo / cal) mostrando solo le schede giuste; Allenamenti aggiunge in cima `renderStatsOverview()`. I vecchi `ST.statsView` overview/calendar portano lì. Confronta e Record restano nelle statistiche.
 - **Configurazione e Coach a sezioni (S111)**: in Configurazione pillole Programma · Allenamento · Coach e suoni · Alimentazione · Notifiche · Integrazioni · App (`ST.setView`, `__setGo`), una sezione alla volta; spariscono "Naviga rapidamente" e le intestazioni di sezione. La ricerca apre da sola la sezione giusta. In AI Coach le linguette diventano pillole.
 - **Schermata Altro (S110)**: con la barra in basso, "Altro" (e `toggleDrawer`) apre `#ftMore` a tutto schermo invece del menu laterale: profilo in alto, "Cerca una funzione", gruppi Allenamento e salute (Coach, Lista della spesa, Classifica) e App (Configurazione, Profilo, Invita un amico, Rivedi il tour), Esci, versione. Si chiude con ✕, scegliendo una voce o toccando un'altra voce della barra.
