@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION121-BOOT**
+Versione attuale: **build-SESSION122-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Tocchi istantanei e cibi in vista (S122)**: `save()` ora ridisegna subito e poi salva online (`saveU`); ridisegna di nuovo solo se sono arrivati dati da un altro dispositivo (`__mergeRemote`). Prima il ridisegno aspettava la rete, e Fatto/Salto/Annulla sembravano non funzionare. `__mealItems(id)` restituisce i cibi del pasto (piatto scelto o pasto personalizzato): in Home sostituiscono "vedi dettaglio cibi", nella Dieta compaiono sotto il nome del piatto.
 - **Progressi semplici (S121)**: pillole ridotte a 4 (Corpo · Allenamenti · Record · Calendario). Corpo: il peso di oggi grande (`#bodyHero`, al posto dei 4 riquadri), variazione dall'inizio e kg al traguardo, poi grafico, foto, composizione e una riga «Misure» (`#bodyMeas` → pagina misure con "‹ Torna a Corpo"); tolti il volume e il link alle vecchie Statistiche Pro. Allenamenti: riepilogo, volume, statistiche, diario e riga «Confronta periodi» (vista compare con "‹ Torna ad Allenamenti").
 - **Come si fa (S120)**: nell'allenamento le sei righe espandibili (cos'è, esecuzione, tips, errori, muscolo, respirazione) e il link video diventano una sola sezione «📖 Come si fa» (`toggleWorkoutSec('howto')`) con figura dei muscoli, passi, consigli ✓ ed errori ✕ nella stessa lista, respirazione e video.
 - **Superserie (S119)**: nell'editor delle schede personali (`__cwRowExtra`) "🔗 Superserie con il prossimo esercizio" imposta `ss` sull'esercizio (coppie di 2). `buildWorkout` per le schede `cw_` trasforma la coppia in un gruppo del motore circuiti (`circ` con `ss: true`, 10 s per cambiare, recupero = recupero dell'esercizio); intestazione "SUPERSERIE · SERIE n/N".
