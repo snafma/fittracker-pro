@@ -5,11 +5,13 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION122-BOOT**
+Versione attuale: **build-SESSION123-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Calorie sul ritmo (S123)**: in `calcMacros` il vecchio −500/+300 fisso diventa `__goalDelta(peso, p)`: ritmo necessario per arrivare a `p.g` entro `p.targetD` (1 kg/sett ≈ 1100 kcal/giorno), limitato in definizione tra 0,25 kg/sett e lo 0,7% del peso (max 1 kg; deficit 275–850 kcal) e in massa allo 0,25% del peso a settimana (surplus 150–400 kcal). Obiettivo raggiunto → mantenimento (delta 0). BMR Mifflin-St Jeor e moltiplicatori di attività invariati; restano il minimo 22 kcal/kg e l'adattamento settimanale. `calcMacros` restituisce anche `goalDelta`, `goalRate`, `keep`; la spiegazione in Dieta usa `__goalExplain`.
+- **Rivedi i tuoi obiettivi (S123)**: in Configurazione › Programma la card «I tuoi obiettivi» apre le domande della registrazione in modifica (`__obEdit`, finestra `#obEditWrap`); «Salva gli obiettivi» (`__obSaveEdit`) aggiorna solo i campi del programma e il profilo, senza toccare schede, storico o impostazioni (se cambi tra definizione e massa riparte da oggi).
 - **Tocchi istantanei e cibi in vista (S122)**: `save()` ora ridisegna subito e poi salva online (`saveU`); ridisegna di nuovo solo se sono arrivati dati da un altro dispositivo (`__mergeRemote`). Prima il ridisegno aspettava la rete, e Fatto/Salto/Annulla sembravano non funzionare. `__mealItems(id)` restituisce i cibi del pasto (piatto scelto o pasto personalizzato): in Home sostituiscono "vedi dettaglio cibi", nella Dieta compaiono sotto il nome del piatto.
 - **Progressi semplici (S121)**: pillole ridotte a 4 (Corpo · Allenamenti · Record · Calendario). Corpo: il peso di oggi grande (`#bodyHero`, al posto dei 4 riquadri), variazione dall'inizio e kg al traguardo, poi grafico, foto, composizione e una riga «Misure» (`#bodyMeas` → pagina misure con "‹ Torna a Corpo"); tolti il volume e il link alle vecchie Statistiche Pro. Allenamenti: riepilogo, volume, statistiche, diario e riga «Confronta periodi» (vista compare con "‹ Torna ad Allenamenti").
 - **Come si fa (S120)**: nell'allenamento le sei righe espandibili (cos'è, esecuzione, tips, errori, muscolo, respirazione) e il link video diventano una sola sezione «📖 Come si fa» (`toggleWorkoutSec('howto')`) con figura dei muscoli, passi, consigli ✓ ed errori ✕ nella stessa lista, respirazione e video.
