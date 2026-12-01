@@ -5,11 +5,15 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION102-BOOT**
+Versione attuale: **build-SESSION103-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Giornata no (S103)**: tasto in Home sotto la card di oggi (`ST.lightDay`): una serie in meno sugli esercizi di forza, carichi suggeriti −15%; le serie registrate quel giorno sono marcate `dl` e non contano per la progressione (come lo scarico).
+- **Mappa dei muscoli (S103)**: in Allenamento, figura davanti/dietro con i gruppi allenati negli ultimi 7 giorni (arancio = in recupero, ieri/oggi; lime = allenato e pronto; grigio = da allenare), da `ST.wHistory` e `EX[id].cat`.
+- **Adattamento visibile (S103)**: il riepilogo della domenica aggiunge «Ho cambiato il piano: ±kcal e ±cardio. Motivo: …» (da `analyze`), oppure «Il piano resta uguale».
+- **Suggerimenti per sezione (S103)**: chi si registra con le nuove domande non vede più il tour lungo (`tourCompleted`), ma un suggerimento chiudibile la prima volta che apre Allenamento, Dieta, Progressi, Misure, Statistiche e Coach (`ST.p.tipsOn`, `ST.p.tipsSeen`). Il tour resta in Profilo › Rivedi tour.
 - **Nuova registrazione (S102)**: una domanda per schermata (benvenuto → obiettivo → dati → figure "oggi / obiettivo" con peso obiettivo proposto → allenamento → alimentazione → traguardo con curva del peso → piano). L'account si crea alla fine: il modulo di registrazione arriva già compilato con peso, altezza, età e sesso, e dopo l'accesso il programma si crea da solo (`__obFinish`, stessi campi della vecchia configurazione). Risposte salvate sul telefono (`ft_ob_v1`); un telefono già usato apre direttamente il login (`ft_known_v1`). Un account senza programma vede le stesse domande. `window.__obOff = true` ripristina i vecchi moduli (usato dai test).
 - **Home stile Nike (S102)**: card grande dell'allenamento di oggi in alto (tocco = INIZIA), riquadri 2×2 più leggibili sotto le card di oggi.
 - **Serie (S102)**: se i valori sono quelli dell'ultima volta, l'app lo dice: basta confermare.
