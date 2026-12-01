@@ -5,11 +5,13 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION104-BOOT**
+Versione attuale: **build-SESSION105-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Home senza doppioni (S105)**: tolti "Inserimento rapido" e "Oggi in numeri" (resta solo il pulsante Sport outdoor). Un'unica griglia **OGGI** (`__homeGrid`, id `home-kpi`): peso, kcal mangiate (o settimana se la dieta è spenta), kcal bruciate (→ Statistiche), acqua (+ diretto), passi, sonno. Il tocco apre una finestrella (`__qe`) con un solo campo grande che usa `quickLogW/P/S` e `logWater`. Ordine: intestazione, coach, card di oggi, griglia, sport, obiettivo, composizione.
+- **Stile unico (S105)**: pulsanti principali a pillola con testo pieno, card piatte (senza ombre e sfumature), finestre con angoli più morbidi.
 - **Foto progressi (S104)**: card in Progressi; foto ridotte a 900 px (jpeg) e salvate solo sul telefono in IndexedDB (`ft_photos`, una per utente), mai su Firebase. Confronto prima/dopo con data, peso del giorno e differenza; si scelgono due foto toccando le miniature; si eliminano con 🗑.
 - **Dolori sulla figura (S104)**: nella finestra "Segnala infortunio" una figura con i punti toccabili (spalle, gomiti, polsi, schiena, ginocchia, caviglie) e cosa viene tolto dal piano.
 - **Fine allenamento (S104)**: settimana a pallini (fatti / previsti) e "Condividi l'allenamento" (condivisione di iPhone o testo copiato).
