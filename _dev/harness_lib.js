@@ -12,6 +12,6 @@ const inj=c=>{const s=w.document.createElement('script');s.textContent=c;w.docum
 inj(fs.readFileSync(require('fs').existsSync(require('path').join(__dirname,'food_db.js'))?require('path').join(__dirname,'food_db.js'):require('path').join(__dirname,'..','food_db.js'),'utf8'));
 [...html.matchAll(/<script(?![^>]*type=.module.)(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].forEach(m=>inj(m[1]));
 w.AU={user:'U',profile:{sx:'m',ht:178,ag:40}};w.ST=w.defST();w.ST.langChosen=true;
-w.ST.p={t:'cut',g:80,targetD:'2026-12-12',sessions:3,focus:'total',diet:'omnivore',intol:[],hasGym:true,times:{col:'08:00',sp1:'10:30',pra:'13:00',sp2:'17:00',cen:'19:30'},kcal:2407,disclaimerAccepted:true,disclaimerAcceptedAt:Date.now(),tourCompleted:true};
+w.ST.p={t:'cut',g:80,targetD:'2026-12-12',sessions:3,focus:'total',diet:'omnivore',intol:[],hasGym:true,times:{col:'08:00',sp1:'10:30',pra:'13:00',sp2:'17:00',cen:'19:30'},kcal:2407,disclaimerAccepted:true,disclaimerAcceptedAt:Date.now(),tourCompleted:true};w.ST.p.legal={v:w.LEGAL_V,at:new Date().toISOString(),age16:true,terms:true,privacy:true,health:true};
 w.ST.programStart='2026-05-01';w.ST.h=[{d:'2026-08-20',w:88}];
 return w;};

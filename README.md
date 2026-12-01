@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION125-BOOT**
+Versione attuale: **build-SESSION126-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Privacy, termini e consensi (S126)**: documenti in `DOCS` (informativa privacy, termini d'uso, avvertenza sulla salute; IT/EN) con versione `LEGAL_V` (oggi `2026-12-01`). Registrazione: tre spunte obbligatorie (16 anni, termini + informativa + avvertenza, consenso esplicito sui dati di salute art. 9.2.a) prima di «Crea account»; `doReg` blocca senza spunte o con età < 16; il consenso va in `ft_legal_pending` e poi in `ST.p.legal` (versione, data, voci) come prova. Chi è già registrato o ha una versione vecchia vede `#lgGate` (non chiudibile: accetta o esce). Coach e funzioni AI: consenso a parte chiesto al primo invio (avvolto `fetch` solo per l'indirizzo AI), revocabile dal lettore (`ST.p.legal.ai`). Lettore `#lgView` a schermo intero con intestazione e schede fisse e solo il testo che scorre (`.lg-bd`, `overscroll-behavior:contain`); da Profilo › Privacy «Privacy, termini e consensi». L'export JSON include i consensi. Tolto il vecchio riquadro disclaimer e «Rivedi banner privacy». **Per cambiare i documenti: modifica i testi e aggiorna `LEGAL_V`, così tutti li riaccettano.**
 - **Cosa vuoi fare? (S125)**: card `#qwCard` in Allenati sotto la scheda di oggi, foglio `#qwSheet` (stato `ST.qw`: zona, durata, casa/palestra, intensità). `__qwBuild` sceglie gli esercizi da `EX` per categoria (prima i multiarticolari; a casa solo `home !== false`), quanti ne entrano nel tempo con `__qwCount` (~1,5 min a serie + 5 min riscaldamento). Salvato in `ST.p.quickWo` con id `cw_quick` e avviato con `startWo`: `buildWorkout` lo trova come una scheda personale, quindi registro, volume, kcal, record e sfide sono contati come sempre. Cardio → sessione `CARDIO`. Tolto il promemoria dell'acqua dalla Home (resta la casella acqua).
 - **Barra e pagine (S124)**: un `__preRender` riporta in cima prima di disegnare una vista nuova (su iPhone lo scroll dopo il disegno su una pagina più corta spostava la barra fissa); `.content` alta almeno lo schermo; bottoni della barra ad altezza fissa.
 - **QR, grafici, pasti (S124)**: tocco su `#shQr` → `#qrFull` a schermo intero, altro tocco lo chiude. Filtro grafici «Tutto» (`setChartFlt(99999)`): i dati sono pochi (un punto al giorno), quindi si mostrano dall'inizio senza problemi, come le altre app («Tutto/All»). In Home il pasto fatto o saltato non mostra più i cibi.
