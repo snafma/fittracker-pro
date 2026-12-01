@@ -5,11 +5,13 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION110-BOOT**
+Versione attuale: **build-SESSION111-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Progressi senza doppioni (S111)**: le pillole Corpo, Allenamenti e Calendario usano la stessa pagina (`ST.tab='body'`, `ST.bodyView` = body / wo / cal) mostrando solo le schede giuste; Allenamenti aggiunge in cima `renderStatsOverview()`. I vecchi `ST.statsView` overview/calendar portano lì. Confronta e Record restano nelle statistiche.
+- **Configurazione e Coach a sezioni (S111)**: in Configurazione pillole Programma · Allenamento · Coach e suoni · Alimentazione · Notifiche · Integrazioni · App (`ST.setView`, `__setGo`), una sezione alla volta; spariscono "Naviga rapidamente" e le intestazioni di sezione. La ricerca apre da sola la sezione giusta. In AI Coach le linguette diventano pillole.
 - **Schermata Altro (S110)**: con la barra in basso, "Altro" (e `toggleDrawer`) apre `#ftMore` a tutto schermo invece del menu laterale: profilo in alto, "Cerca una funzione", gruppi Allenamento e salute (Coach, Lista della spesa, Classifica) e App (Configurazione, Profilo, Invita un amico, Rivedi il tour), Esci, versione. Si chiude con ✕, scegliendo una voce o toccando un'altra voce della barra.
 - **Correzioni (S109)**: titoli delle pagine senza a capo a metà parola; schede in Allenamento con la durata sempre indicata (prima "undefined min" se mancava).
 - **Dieta stile app di alimentazione (S108)**: il "Bilancio del giorno" diventa un anello (`__dietSummary`: kcal rimaste al centro, mangiate e obiettivo ai lati, barre di proteine/carboidrati/grassi da `ST.nutri[d]` e `calcMacrosForToday`). "Menu della giornata" → "PASTI DI OGGI": ogni pasto è compatto con una riga riassuntiva (piatto scelto e kcal), aperto solo quello dell'ora (`__mlOpen`, `__mlToggle`), il pasto fatto si chiude da solo. Ordine: riepilogo, pasti, aggiungi cibo, sgarro, settimana, come calcoliamo. "I tuoi soliti": i primi 3 + "Mostra altri".
