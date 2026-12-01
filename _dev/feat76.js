@@ -52,7 +52,7 @@ w.currentDateStr='2026-11-04';w.ST.wLog=[];w.ST.aWo='A';w.ST.step=1;w.ST.woPhase
 T('bottoni: Troppo dura / OK / Facile',/Troppo dura/.test(app().textContent)&&/👍OK/.test(app().textContent.replace(/\s/g,''))&&!/Giusta/.test(app().textContent));
 w.setFeel(w.getEx().id,'ok');w.render();T('OK = continuiamo così',/continuiamo così/.test(app().textContent));
 // video
-w.ST.woPhase='ready';w.render();const a=app().querySelector('a[href*="youtube.com/results"]');
+w.ST.woPhase='ready';w.ST.workoutSecOpen={howto:true};w.render();const a=app().querySelector('a[href*="youtube.com/results"]');
 T('video "come si fa" sull\'esercizio',!!a&&/Panca|panca/.test(decodeURIComponent(a.getAttribute('href')))&&a.getAttribute('target')==='_blank');
 // coach: kcal, avatar, voci
 const said=[];const VO=[{name:'Alice',lang:'it-IT'},{name:'Luca',lang:'it-IT'},{name:'Google italiano',lang:'it-IT',default:true},{name:'Daniel',lang:'en-GB'},{name:'Samantha',lang:'en-US',default:true},{name:'Bubbles',lang:'en-US'}];

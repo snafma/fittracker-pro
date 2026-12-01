@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION119-BOOT**
+Versione attuale: **build-SESSION120-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Come si fa (S120)**: nell'allenamento le sei righe espandibili (cos'è, esecuzione, tips, errori, muscolo, respirazione) e il link video diventano una sola sezione «📖 Come si fa» (`toggleWorkoutSec('howto')`) con figura dei muscoli, passi, consigli ✓ ed errori ✕ nella stessa lista, respirazione e video.
 - **Superserie (S119)**: nell'editor delle schede personali (`__cwRowExtra`) "🔗 Superserie con il prossimo esercizio" imposta `ss` sull'esercizio (coppie di 2). `buildWorkout` per le schede `cw_` trasforma la coppia in un gruppo del motore circuiti (`circ` con `ss: true`, 10 s per cambiare, recupero = recupero dell'esercizio); intestazione "SUPERSERIE · SERIE n/N".
 - **Promemoria intelligenti (S119)**: `__reminder()` sceglie un solo promemoria per volta (allenamento di oggi dopo le 16, peso da 5+ giorni, nessun pasto dopo le 14, meno di 4 bicchieri dopo le 15, foto progressi da 28+ giorni); riga sotto l'intestazione della Home con azione e ✕ "non oggi" (`ST.remDismiss`).
 - **Sfide del mese (S118)**: `__challenges(mese)` crea le sfide dal piano (allenamenti = 4 × sessioni, passi = 20 × obiettivo giornaliero, 20 giorni con 8 bicchieri, 8 pesate, 15 giorni nelle calorie ±10% se la dieta è attiva). Riga in Home sotto la griglia OGGI (`#homeCh`), dettaglio in finestrella; medaglie in `ST.medals["AAAA-MM:id"]` con avviso una volta sola.
