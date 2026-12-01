@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION131-BOOT**
+Versione attuale: **build-SESSION132-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Giro completo (S132)**: controllate con schermate tutte le pagine (Home, Allenati, allenamento in corso/serie/recupero/fine, Dieta, Progressi, Configurazione, Profilo, Coach, Invita, Spesa, Classifica, Altro, registrazione e domande). Corretti: Progressi › Allenamenti vuoto (il messaggio «Nessun dato» veniva nascosto insieme al resto), pulsante «Analisi» a fine allenamento (testo che andava a capo; ora apre Progressi › Allenamenti), benvenuto con figura anatomica al posto dell'omino.
 - **Pulizia (S131)**: tolte con un analizzatore JS (acorn) 37 funzioni `window.*` mai chiamate o sovrascritte senza essere riusate (vecchio `getTourSteps`, `renderShare`, `buildWeeklyPlan`, condivisioni vecchie, `logWeight`/`logSleep` vecchi, ecc.); circa 42 KB in meno. I vecchi test sul testo del tour vecchio ora controllano il tour attuale.
 - **Sfide e medaglie (S130)**: `__challenges(mese)` riscritta: sempre gli allenamenti del mese (3,6 × sessioni, ~85% del piano) + 4 sfide scelte ogni mese in modo diverso (seme = mese) tra passi, acqua, pesate, volume (+5% sul mese prima), cardio/attività, «Cosa vuoi fare?», misure, calorie, pasti segnati. `__chAward` salva le medaglie come `{d, t, ic}` (le vecchie solo data restano leggibili) e chiama `__celebrate` → `#celeb` a schermo intero con coriandoli e medaglia, chiuso solo dall'utente (più medaglie in fila). Nelle sfide c'è lo storico di tutte le medaglie con la data. **Correzione**: `medals`, `setLog` e `remDismiss` ora vengono salvati online (prima si perdevano e la medaglia poteva essere rifesteggiata).
 - **Allenati ordinato e pagina ferma sotto i fogli (S129)**: un solo blocco `__postRender` divide Allenati in sezioni (`.wk-sec`: Oggi, Le tue schede, Cardio e attività, La tua settimana) e trasforma ogni sezione tranne Oggi in una lista compatta (`.wk-list` con righe `.wk-row`, senza l'elenco esercizi; la nota del cardio extra è piccola, il riquadro vuoto delle attività è nascosto). Con un foglio o una finestra aperta (`.sh-ov`, `#qwSheet`, documenti, tour, Altro, QR, modifica obiettivi) il body diventa fisso (`sheet-open`) e alla chiusura torna alla stessa posizione: su iPhone scorre solo il foglio. Figure dei muscoli più piccole (78×152, in allenamento 96×180).
