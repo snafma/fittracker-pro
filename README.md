@@ -5,11 +5,14 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION101-BOOT**
+Versione attuale: **build-SESSION102-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Nuova registrazione (S102)**: una domanda per schermata (benvenuto → obiettivo → dati → figure "oggi / obiettivo" con peso obiettivo proposto → allenamento → alimentazione → traguardo con curva del peso → piano). L'account si crea alla fine: il modulo di registrazione arriva già compilato con peso, altezza, età e sesso, e dopo l'accesso il programma si crea da solo (`__obFinish`, stessi campi della vecchia configurazione). Risposte salvate sul telefono (`ft_ob_v1`); un telefono già usato apre direttamente il login (`ft_known_v1`). Un account senza programma vede le stesse domande. `window.__obOff = true` ripristina i vecchi moduli (usato dai test).
+- **Home stile Nike (S102)**: card grande dell'allenamento di oggi in alto (tocco = INIZIA), riquadri 2×2 più leggibili sotto le card di oggi.
+- **Serie (S102)**: se i valori sono quelli dell'ultima volta, l'app lo dice: basta confermare.
 - **Coach più vivo (S101)**: frasi varie mai ripetute di fila, tono più energico (motivazione) o più calmo (respirazione); parla quasi sempre: durante la serie (~8 s), nel recupero (esercizi mancanti, % fatta, peso suggerito), nel cardio (minuti fatti/mancanti, ultimo minuto, 10 secondi, oltre il tempo). Le pause di lettura (`|`) non compaiono nel testo. Tocco sull'avatar: silenzio in allenamento.
 - **Coach in Home (S101)**: con la modalità coach attiva resta visibile in Home; toccandolo dice com'è la giornata (allenato/riposo/da fare, kcal bruciate).
 - **Kcal bruciate in Home (S101)**: il riquadro STREAK diventa 🔥 KCAL bruciate oggi = allenamenti + sport outdoor + passi (passi × 0,00055 × peso); il tocco apre Statistiche (`__burnToday`).

@@ -1,7 +1,7 @@
 const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';const src=fs.readFileSync(file,'utf8');let ok=0,fail=0;
 const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
 T('versione S94+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=94);
-const w=require('./harness_lib')(file);w.saveU=()=>Promise.resolve(true);w.saveBg=()=>{};w.save=()=>Promise.resolve();const D=w.document,app=()=>D.getElementById('app');
+const w=require('./harness_lib')(file);w.__obOff=true;w.saveU=()=>Promise.resolve(true);w.saveBg=()=>{};w.save=()=>Promise.resolve();const D=w.document,app=()=>D.getElementById('app');
 try{w.localStorage.setItem('ft_news_seen_v','999');}catch(_){}
 const iso=(d)=>d.toISOString().slice(0,10),add=(s,n)=>iso(new Date(new Date(s+'T12:00:00').getTime()+n*864e5));
 // ── 1RM per esercizio ──

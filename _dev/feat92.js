@@ -23,7 +23,7 @@ T('Parte alta/bassa mantengono il resto (Tutto il corpo nella rotazione)',w.getR
 D.getElementById('eT').value='cut';D.getElementById('eT').dispatchEvent(new w.Event('change',{bubbles:true}));T('cambio obiettivo aggiorna la spiegazione',/definizione/.test(D.getElementById('focusDesc2').textContent));
 w.ST.lang='en';w.render();d=D.getElementById('focusDesc2').textContent;T('EN: spiegazione tutta in inglese',/MAIN LIFTS/.test(d)&&/reps/.test(d)&&!/ripetizioni|recupero|SCHEDE/.test(d),d.replace(/\s+/g,' ').slice(0,200));w.ST.lang='it';
 // configurazione iniziale
-const p0=w.ST.p;w.ST.p=null;w.render();const fd=D.getElementById('focusDesc');T('configurazione iniziale: stessa spiegazione',!!fd&&/Tutto il corpo/.test(fd.textContent)&&/ESERCIZI BASE/.test(fd.textContent));
+const p0=w.ST.p;w.ST.p=null;w.__obOff=true;w.render();const fd=D.getElementById('focusDesc');T('configurazione iniziale: stessa spiegazione',!!fd&&/Tutto il corpo/.test(fd.textContent)&&/ESERCIZI BASE/.test(fd.textContent));
 const c=app().querySelector('.focus-chip[data-focus="glutes"]');c.click();T('configurazione iniziale: tocco su un focus',/Glutei e addome/.test(D.getElementById('focusDesc').textContent));
 w.ST.p=p0;
 // invito giorni in Alimentazione

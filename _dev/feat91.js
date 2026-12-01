@@ -2,7 +2,7 @@ const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';const s
 const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
 T('versione S91+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=91);
 
-const boot=require('./harness_lib');const w=boot(file);w.saveU=()=>Promise.resolve(true);w.saveBg=()=>{};w.save=()=>Promise.resolve();const app=()=>w.document.getElementById('app');const D=w.document;
+const boot=require('./harness_lib');const w=boot(file);w.__obOff=true;w.saveU=()=>Promise.resolve(true);w.saveBg=()=>{};w.save=()=>Promise.resolve();const app=()=>w.document.getElementById('app');const D=w.document;
 try{w.localStorage.setItem('ft_news_seen_v','999');}catch(_){}
 // ── tour ──
 w.ST.p.tourCompleted=false;w.tourStep=w.TOUR_STEPS.findIndex(s=>String(s.body).length>500);w.ST.tab='home';w.render();
