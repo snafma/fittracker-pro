@@ -5,11 +5,14 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION123-BOOT**
+Versione attuale: **build-SESSION124-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Barra e pagine (S124)**: un `__preRender` riporta in cima prima di disegnare una vista nuova (su iPhone lo scroll dopo il disegno su una pagina più corta spostava la barra fissa); `.content` alta almeno lo schermo; bottoni della barra ad altezza fissa.
+- **QR, grafici, pasti (S124)**: tocco su `#shQr` → `#qrFull` a schermo intero, altro tocco lo chiude. Filtro grafici «Tutto» (`setChartFlt(99999)`): i dati sono pochi (un punto al giorno), quindi si mostrano dall'inizio senza problemi, come le altre app («Tutto/All»). In Home il pasto fatto o saltato non mostra più i cibi.
+- **Obiettivi coerenti e «e adesso?» (S124)**: nelle domande «Tonificare» oltre l'8% del peso (min 5 kg) viene bloccato con il pulsante «Passa a Perdere grasso»; si salva `p.goalKind`. A obiettivo raggiunto la Home mostra `#goalNext`: «Mantenere il peso» (`p.keepGoal`: mantenimento finché resti entro ±1,5 kg), «Mettere muscolo» o «Nuovo obiettivo» (`__obEdit(goal)`).
 - **Calorie sul ritmo (S123)**: in `calcMacros` il vecchio −500/+300 fisso diventa `__goalDelta(peso, p)`: ritmo necessario per arrivare a `p.g` entro `p.targetD` (1 kg/sett ≈ 1100 kcal/giorno), limitato in definizione tra 0,25 kg/sett e lo 0,7% del peso (max 1 kg; deficit 275–850 kcal) e in massa allo 0,25% del peso a settimana (surplus 150–400 kcal). Obiettivo raggiunto → mantenimento (delta 0). BMR Mifflin-St Jeor e moltiplicatori di attività invariati; restano il minimo 22 kcal/kg e l'adattamento settimanale. `calcMacros` restituisce anche `goalDelta`, `goalRate`, `keep`; la spiegazione in Dieta usa `__goalExplain`.
 - **Rivedi i tuoi obiettivi (S123)**: in Configurazione › Programma la card «I tuoi obiettivi» apre le domande della registrazione in modifica (`__obEdit`, finestra `#obEditWrap`); «Salva gli obiettivi» (`__obSaveEdit`) aggiorna solo i campi del programma e il profilo, senza toccare schede, storico o impostazioni (se cambi tra definizione e massa riparte da oggi).
 - **Tocchi istantanei e cibi in vista (S122)**: `save()` ora ridisegna subito e poi salva online (`saveU`); ridisegna di nuovo solo se sono arrivati dati da un altro dispositivo (`__mergeRemote`). Prima il ridisegno aspettava la rete, e Fatto/Salto/Annulla sembravano non funzionare. `__mealItems(id)` restituisce i cibi del pasto (piatto scelto o pasto personalizzato): in Home sostituiscono "vedi dettaglio cibi", nella Dieta compaiono sotto il nome del piatto.
