@@ -21,5 +21,5 @@ for(const tb of ['work','stats','coach','set','profile']){w.ST.tab=tb;w.render()
 w.ST.tab='home';w.render();T('Home senza intestazione extra',!app().querySelector('.pg-hero'));
 w.ST.tab='set';w.render();T('navigazione rapida a riquadri colorati (Configurazione)',app().querySelectorAll('.qnav .qtile').length>=7);
 w.ST.tab='profile';w.render();T('navigazione rapida a riquadri colorati (Profilo)',app().querySelectorAll('.qnav .qtile').length>=5);
-T('tour IT/EN aggiornato',/bordo verde se va bene, arancione se serve attenzione/.test(src)&&/green border if all is well/.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S88',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=88);

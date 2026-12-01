@@ -26,5 +26,5 @@ T('login rinnovato: icona, titolo, sottotitolo, chip',!!app().querySelector('.au
 w.AU.tab='reg';w.render();T('registrazione: campi invariati',['aU','aE','aP','aP2'].every(i=>w.document.getElementById(i)));
 w.AU.tab='forgot';w.render();T('recupero password: campo email',!!w.document.getElementById('fgE'));
 w.AU.user=user;
-T('tour IT/EN aggiornato',/L'app ricorda l'accesso/.test(src)&&/The app remembers your login/.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S86+',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=86);

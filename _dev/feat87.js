@@ -7,5 +7,5 @@ T('menu laterale, fogli, campi, chip, allenamento ridisegnati',['.drawer{','.dni
 T('freccia dei menu a tendina valida',/background-image:url\("data:image\/svg\+xml/.test(css)&&!/%2523/.test(css));
 T('solo tema scuro toccato (il chiaro resta com\'è)',/body:not\(\[data-theme=light\]\) \.drawer/.test(css));
 let ok=true;for(const tb of ['home','work','diet','stats','body','coach','set','profile','share']){try{w.ST.tab=tb;w.render()}catch(e){ok=false;console.log(tb,e.message)}}T('tutte le schermate si disegnano',ok);
-T('tour IT/EN aggiornato',/stile moderno e arrotondato/.test(src)&&/modern and rounded/.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S87',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=87);

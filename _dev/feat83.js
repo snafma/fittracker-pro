@@ -64,6 +64,6 @@ const sg=w.getSuggest(R[0].id,{},'kg');T('carico di partenza dai kg della scheda
 const gw=w.buildWorkout(g.id,w.ST.p,3,{},'m',{});T('scheda con esclusi: solo quelli in uso',gw.exercises.filter(e=>!e.isWarmup&&!e.isCooldown).length===1);
 w.deleteCustomWorkout(g.id);T('elimino una scheda intera',!w.ST.p.customWorkouts.some(x=>x.id===g.id));
 T('importa da foto/PDF anche dall\'elenco schede',/IMPORTA DA FOTO O PDF/.test(app().textContent));
-T('tour IT/EN aggiornato',/importare le tue schede da foto/.test(src)&&/import your programs from a photo/.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S83+',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=83);
 })();

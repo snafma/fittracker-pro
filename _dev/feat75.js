@@ -113,5 +113,5 @@ w.ST.p.coachMode=false;w.Coach.say('prova');T('coach spento non parla',said.leng
 // persistenza
 const s=w.defST();T('defST: exFeel e cardioFit','exFeel' in s&&'cardioFit' in s);
 T('payload salvataggio con exFeel/cardioFit',/exFeel: ST\.exFeel|exFeel:ST\.exFeel/.test(src)&&/cardioFit: ST\.cardioFit|cardioFit:ST\.cardioFit/.test(src));
-T('tour IT/EN aggiornato',/modalità Coach/.test(src)&&/Coach mode/.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S75+',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=75);

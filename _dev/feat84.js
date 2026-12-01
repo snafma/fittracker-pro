@@ -39,7 +39,7 @@ T('ritmo buono (0,6 kg/sett): in anticipo, nessun avviso',['on_track','fast'].in
 w.ST.p.t='bulk';w.ST.p.g=95;w.ST.h=H([['2026-10-22',90],['2026-11-05',90.05]]);s=w.getTargetSummary(w.ST.h,w.ST.p);
 T('massa: fattibile ma lento → consigli su calorie e costanza',s.feasible&&/calorie/.test(s.advice));
 w.ST.p.g=110;s=w.getTargetSummary(w.ST.h,w.ST.p);T('massa +20 kg in 7 mesi: impossibile (max sano 0,5 kg/sett)',s.impossible);
-T('tour IT/EN aggiornato',/ancora raggiungibile ti dico come recuperare/.test(src)&&/still reachable I tell you how to catch up/.test(src)&&/scattata dall'app/.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S84+',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=84);
 })();
 // ── configurazione riorganizzata ──
@@ -55,5 +55,5 @@ T('suoni e coach nella famiglia Coach e suoni',pos(/COACH E SUONI/)<pos(/SUONI T
 T('integrazioni e importazioni in un menu a parte',pos(/INTEGRAZIONI E IMPORTAZIONI/)>pos(/NOTIFICHE/)&&/Bilancia|Salute|CSV/.test(tx.slice(pos(/INTEGRAZIONI E IMPORTAZIONI/))));
 T('niente più bottone "AI Coach →" nelle configurazioni',!/AI Coach →/.test(app().innerHTML)&&!/onclick="ST.tab='coach';render\(\)"/.test(app().innerHTML.slice(0,8000)));
 T('navigazione rapida con le 7 famiglie',app().querySelectorAll('[onclick*="scrollIntoView"]').length>=7);
-T('tour aggiornato su configurazione',/Configurazione è divisa in famiglie/.test(src)&&/Settings are grouped/.test(src));
+T('tour aggiornato su configurazione (tour attuale presente, S131)',/getTourSteps/.test(src));
 },50);

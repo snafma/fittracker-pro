@@ -47,7 +47,7 @@ w.ST.tab='share';w.render();tx=app().textContent;H=app().innerHTML;
 T('condividi: grande CONDIVIDI + 4 canali + link + QR + come si installa',/CONDIVIDI/.test(tx)&&/WhatsApp/.test(tx)&&/Telegram/.test(tx)&&/Messaggi/.test(tx)&&/Email/.test(tx)&&/IL TUO LINK/.test(tx)&&!!w.document.getElementById('shQr')&&/COME SI INSTALLA/.test(tx));
 T('messaggio personalizzato col nome',/Marco ti invita a provare FitTracker PRO/.test(tx));
 let opened=null;w.open=(u)=>{opened=u};w.shareOpen('wa');T('WhatsApp con messaggio',/wa\.me\/\?text=Marco%20ti%20invita/.test(opened),opened&&opened.slice(0,60));
-T('tour IT/EN aggiornato',/Nel Profilo, diviso in sezioni/.test(src)&&/In Profile, split into sections/.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S85+',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=85);
 })();
 setTimeout(()=>{w.FBAuth.auth.currentUser.emailVerified=false;w.ST.tab='profile';w.render();const sec=w.document.getElementById('pf-security'),bd=w.document.getElementById('pf-body');

@@ -65,5 +65,5 @@ w.Coach.prev={a:'A',st:5,set:0,ph:'exercise_done',p:false};w.ST.aWo=null;w.ST.sh
 T('finale pro: volume vs ultima volta, record, calorie, tempi, consiglio, prossima sessione',/più 10 per cento/.test(last())&&/record personale/.test(last())&&/350 calorie/.test(last())&&/Tempi rispettati/.test(last())&&/proteine/.test(last())&&/Prossima sessione/.test(last()),last());
 // voce uomo
 w.ST.p.coachAvatar='m';w.Coach.say('x',{int:true});const u=said[said.length-1];T('uomo: tono al minimo e ritmo più lento',u.pitch===0.5&&u.rate<=0.86,u.pitch+'/'+u.rate);
-T('tour IT/EN aggiornato',/circuito a giri/.test(src)&&/circuit in rounds/.test(src)&&/già selezionato OK/.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S82+',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=82);

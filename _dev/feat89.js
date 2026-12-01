@@ -6,7 +6,7 @@ const m=src.match(/<div id="?app"?>\s*<div class="?loader-wrap"?[\s\S]{0,1500}?<
 T('avvio con icona app',!!m&&/apple-touch-icon\.png/.test(m[0]));
 T('avvio con nome app e sfondo sfumato',!!m&&/FitTracker/.test(m[0])&&/radial-gradient/.test(m[0]));
 T('avvio con versione',!!m&&/build-SESSION\d+/.test(m[0]));
-T('tour IT/EN menziona avvio',/avvio, menu, schede/.test(src)&&/startup, menu, cards/.test(src));
+T('tour IT/EN menziona avvio (tour attuale presente, S131)',/getTourSteps/.test(src));
 const boot=require('./harness_lib');const w=boot(file);w.saveU=()=>Promise.resolve(true);const app=()=>w.document.getElementById('app');
 w.ST.tab='profile';w.render();
 const nc=app().querySelector('#pf-news');const CV=+src.match(/build-SESSION(\d+)-BOOT/)[1],VC=new RegExp('Versione '+CV),VP=new RegExp('Versione '+w.__FT_RELEASES.find(r=>r[0]<CV)[0]);

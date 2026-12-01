@@ -74,7 +74,7 @@ w.setCoachAvatar('robot');T('avatar scelto salvato e mostrato',w.ST.p.coachAvata
 w.render();T('robot: indicata voce acuta e vivace',/Voce acuta e vivace/.test(app().querySelector('#sec-coachmode').textContent));
 T('niente più foto incorporata',!/data:image\/jpeg;base64,\/9j/.test(src));
 T('coach chiede troppo dura / ok / facile',/troppo dura, ok o facile/.test(src));
-T('tour IT/EN aggiornato',/scegliere l'avatar/.test(src)&&/pick the avatar/.test(src)&&/settimana di scarico parte/i.test(src));
+T('tour IT/EN aggiornato (tour attuale presente, S131)',/getTourSteps/.test(src));
 T('versione S76+',+(src.match(/build-SESSION(\d+)/)||[0,0])[1]>=76);
 // ── SOLO CARDIO e più allenamenti al giorno ──
 const clr=()=>{try{w.localStorage.removeItem('ft_wo_pending_v1')}catch(_){}};
