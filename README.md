@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION124-BOOT**
+Versione attuale: **build-SESSION125-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Cosa vuoi fare? (S125)**: card `#qwCard` in Allenati sotto la scheda di oggi, foglio `#qwSheet` (stato `ST.qw`: zona, durata, casa/palestra, intensità). `__qwBuild` sceglie gli esercizi da `EX` per categoria (prima i multiarticolari; a casa solo `home !== false`), quanti ne entrano nel tempo con `__qwCount` (~1,5 min a serie + 5 min riscaldamento). Salvato in `ST.p.quickWo` con id `cw_quick` e avviato con `startWo`: `buildWorkout` lo trova come una scheda personale, quindi registro, volume, kcal, record e sfide sono contati come sempre. Cardio → sessione `CARDIO`. Tolto il promemoria dell'acqua dalla Home (resta la casella acqua).
 - **Barra e pagine (S124)**: un `__preRender` riporta in cima prima di disegnare una vista nuova (su iPhone lo scroll dopo il disegno su una pagina più corta spostava la barra fissa); `.content` alta almeno lo schermo; bottoni della barra ad altezza fissa.
 - **QR, grafici, pasti (S124)**: tocco su `#shQr` → `#qrFull` a schermo intero, altro tocco lo chiude. Filtro grafici «Tutto» (`setChartFlt(99999)`): i dati sono pochi (un punto al giorno), quindi si mostrano dall'inizio senza problemi, come le altre app («Tutto/All»). In Home il pasto fatto o saltato non mostra più i cibi.
 - **Obiettivi coerenti e «e adesso?» (S124)**: nelle domande «Tonificare» oltre l'8% del peso (min 5 kg) viene bloccato con il pulsante «Passa a Perdere grasso»; si salva `p.goalKind`. A obiettivo raggiunto la Home mostra `#goalNext`: «Mantenere il peso» (`p.keepGoal`: mantenimento finché resti entro ±1,5 kg), «Mettere muscolo» o «Nuovo obiettivo» (`__obEdit(goal)`).

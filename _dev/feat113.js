@@ -4,7 +4,7 @@ T('versione S113+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=113);
 const w=require('./harness_lib')(file);w.saveU=()=>Promise.resolve(true);w.save=()=>Promise.resolve();w.saveBg=()=>{};const D=w.document,app=()=>D.getElementById('app');
 try{w.localStorage.setItem('ft_news_seen_v','999');}catch(_){}
 w.ST.aWo=null;w.ST.sheet=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;
-const ks=()=>[...D.querySelectorAll('.content .wrap > *')].filter(c=>c.style.display!=='none');
+const ks=()=>[...D.querySelectorAll('.content .wrap > *')].filter(c=>c.style.display!=='none'&&c.id!=='qwCard');
 w.ST.tab='work';w.render();let k=ks();
 T('Allenati: la scheda di oggi subito sotto il titolo',k[0].classList.contains('pg-hero')&&/TOCCA A TE OGGI/.test(k[1].textContent.slice(0,60)));
 T('poi le altre schede',/esercizi/.test(k[2].textContent)&&!!k[2].querySelector('[onclick*="startWo("]'));
