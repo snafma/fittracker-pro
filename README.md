@@ -5,11 +5,14 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION106-BOOT**
+Versione attuale: **build-SESSION108-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Dieta stile app di alimentazione (S108)**: il "Bilancio del giorno" diventa un anello (`__dietSummary`: kcal rimaste al centro, mangiate e obiettivo ai lati, barre di proteine/carboidrati/grassi da `ST.nutri[d]` e `calcMacrosForToday`). "Menu della giornata" → "PASTI DI OGGI": ogni pasto è compatto con una riga riassuntiva (piatto scelto e kcal), aperto solo quello dell'ora (`__mlOpen`, `__mlToggle`), il pasto fatto si chiude da solo. Ordine: riepilogo, pasti, aggiungi cibo, sgarro, settimana, come calcoliamo. "I tuoi soliti": i primi 3 + "Mostra altri".
+- **Ritocchi (S108)**: con la barra in basso la barra in alto non ripete il titolo e non mostra il ☰; titoli lunghi che si adattano allo schermo; in Allenamento niente titolo doppio; mappa muscoli con una sola freccia.
+- **Barra in basso (S107)**: `#ftTab` fuori da `#app`, ridisegnata a ogni render: Home · Allenati · Dieta (Coach se la dieta è spenta) · Progressi · Altro (apre il menu laterale). Nascosta durante l'allenamento, nella registrazione e con la tastiera aperta; i messaggi a comparsa in basso vengono alzati sopra la barra.
 - **Progressi unico (S106)**: Progressi (`body`), Misure (`measures`) e Statistiche PRO (`stats`) sono una sola voce di menu. Intestazione "PROGRESSI" con pillole Corpo · Misure · Allenamenti · Confronta · Record · Calendario (`__pgGo`); spariscono dal menu Statistiche PRO e Misure e le linguette interne delle statistiche. I vecchi collegamenti (`ST.tab='stats'`, `'measures'`) continuano a funzionare.
 - **Intestazioni (S106)**: tutte le pagine hanno il titolo grande e pulito (niente riquadro colorato né icona).
 - **Home senza doppioni (S105)**: tolti "Inserimento rapido" e "Oggi in numeri" (resta solo il pulsante Sport outdoor). Un'unica griglia **OGGI** (`__homeGrid`, id `home-kpi`): peso, kcal mangiate (o settimana se la dieta è spenta), kcal bruciate (→ Statistiche), acqua (+ diretto), passi, sonno. Il tocco apre una finestrella (`__qe`) con un solo campo grande che usa `quickLogW/P/S` e `logWater`. Ordine: intestazione, coach, card di oggi, griglia, sport, obiettivo, composizione.

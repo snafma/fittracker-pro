@@ -1,0 +1,20 @@
+const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';const src=fs.readFileSync(file,'utf8');let ok=0,fail=0;
+const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
+T('versione S107+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=107);
+const w=require('./harness_lib')(file);w.saveU=()=>Promise.resolve(true);w.save=()=>Promise.resolve();w.saveBg=()=>{};const D=w.document;
+try{w.localStorage.setItem('ft_news_seen_v','999');}catch(_){}
+w.ST.aWo=null;w.ST.sheet=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;w.ST.p.nutritionOff=false;
+w.ST.tab='home';w.render();const bar=()=>D.getElementById('ftTab'),btn=()=>[...bar().querySelectorAll('.tb-i')];
+T('barra in basso con 5 voci',!!bar()&&btn().length===5&&/Home/.test(bar().textContent)&&/Allenati/.test(bar().textContent)&&/Dieta/.test(bar().textContent)&&/Progressi/.test(bar().textContent)&&/Altro/.test(bar().textContent));
+T('fuori dall\'app (non sparisce ai ridisegni)',bar().parentNode===D.body&&D.body.classList.contains('has-tab'));
+T('Home evidenziata',btn()[0].classList.contains('on'));
+btn()[1].click();T('Allenati',w.ST.tab==='work'&&btn()[1].classList.contains('on'));
+btn()[3].click();T('Progressi',w.ST.tab==='body'&&btn()[3].classList.contains('on'));
+w.ST.tab='stats';w.render();T('Statistiche = Progressi evidenziato',btn()[3].classList.contains('on'));
+btn()[4].click();T('Altro apre il menu',!!w.drawerOpen);w.drawerOpen=false;
+w.ST.aWo='A';w.ST.woPhase='ready';w.ST.step=0;w.render();T('durante l\'allenamento: niente barra',!bar()&&!D.body.classList.contains('has-tab'));w.ST.aWo=null;w.ST.woPhase=null;w.ST.woPaused=null;w.ST.liveWo=null;
+w.ST.p.nutritionOff=true;w.ST.tab='home';w.render();T('dieta spenta: Coach al posto di Dieta',/Coach/.test(bar().textContent)&&!/Dieta/.test(bar().textContent));w.ST.p.nutritionOff=false;
+const U=w.AU.user;w.AU.user=null;w.__authSettled=true;w.AU.tab='login';w.render();T('senza accesso: niente barra',!bar());w.AU.user=U;
+w.ST.lang='en';w.render();T('EN',/Train/.test(bar().textContent)&&/More/.test(bar().textContent));w.ST.lang='it';
+const inp=D.createElement('input');D.body.appendChild(inp);inp.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true}));T('tastiera aperta: barra nascosta',D.body.classList.contains('kb-open'));
+console.log('feat107  ok='+ok+' fail='+fail);process.exit(fail?1:0);
