@@ -14,9 +14,9 @@ w.__obNext();T('obiettivo',$('#obRoot').dataset.step==='goal'&&$('#obRoot').quer
 w.__obSet('goal','cut');w.__obNext();T('dati',$('#obRoot').dataset.step==='body');
 w.__obNext();T('dati mancanti: restano, in rosso, con messaggio',$('#obRoot').dataset.step==='body'&&D.getElementById('obFn').classList.contains('miss')&&/Controlla/.test(D.getElementById('obMsg').textContent));
 w.__obIn('fn','Marcello');w.__obIn('ag','40');w.__obIn('ht','178');w.__obIn('w','84');w.__obNext();
-T('figure oggi / obiettivo',$('#obRoot').dataset.step==='shape'&&$('#obRoot').querySelectorAll('.ob-fig svg').length===2&&$('#obRoot').querySelectorAll('.ob-lv button').length===6);
+T('figure oggi / obiettivo',$('#obRoot').dataset.step==='shape'&&$('#obRoot').querySelectorAll('.ob-bt').length===2&&$('#obRoot').querySelectorAll('.ob-bc').length===12);
 const g0=w.OB.d;const sg=parseFloat($('.ob-step div').textContent.replace(',','.'));T('peso obiettivo proposto sotto il peso attuale (definizione)',sg<84&&sg>65,sg);
-w.__obEd('gl');w.__obLv(1);const sg2=parseFloat($('.ob-step div').textContent.replace(',','.'));T('figura più magra → obiettivo più basso',sg2<sg,sg+' → '+sg2);
+w.__obPick('gl',1);const sg2=parseFloat($('.ob-step div').textContent.replace(',','.'));T('figura più magra → obiettivo più basso',sg2<sg,sg+' → '+sg2);
 w.__obGw(0.5);T('peso obiettivo regolabile',parseFloat($('.ob-step div').textContent.replace(',','.'))===sg2+0.5);
 w.__obNext();T('allenamento',$('#obRoot').dataset.step==='train');
 w.__obSess(4);T('4 volte → 4 giorni',$('#obRoot').querySelectorAll('.ob-days .ob-chip.on').length===4);
