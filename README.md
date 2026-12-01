@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION114-BOOT**
+Versione attuale: **build-SESSION115-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Obiettivo in Home (S115)**: la card «Progresso obiettivo» diventa «Il tuo obiettivo» (`__goalCard`): kg mancanti, % fatta, partenza → oggi → obiettivo, stima della data al ritmo delle ultime 3 settimane (o data obiettivo), prima e ultima foto progressi affiancate oppure le figure oggi/obiettivo (livelli salvati dalla registrazione in `ST.p.figNow/figGoal`, altrimenti stimati da BMI). Tocco → Progressi › Corpo.
 - **Correzione chat coach (S114)**: le pillole del Coach sostituiscono solo la riga delle linguette (prima, nella Chat, sparivano anche messaggi e campo di testo); con la barra in basso l'altezza della chat si riduce perché il campo resti visibile.
 - **Riordino (S113)**: Allenati con la scheda di oggi in cima e le altre subito sotto (mappa dei muscoli in fondo, tolta la riga del titolo doppio); Profilo a pillole Account · Privacy · Novità · Elimina account (`ST.pfView`); in Home l'intestazione saluta ("Buongiorno, Nome") invece di ripetere peso e chili mancanti; in Progressi › Allenamenti senza dati resta solo "Nessun dato".
 - **Tour nuovo (S113)**: `getTourSteps` riscritto in 7 passi sulla nuova struttura (Benvenuto, Home, Allenati, Dieta, Progressi, Altro, il piano si adatta).

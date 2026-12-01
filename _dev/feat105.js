@@ -9,7 +9,7 @@ T('niente più "Inserimento rapido"',!D.getElementById('qW')&&!/INSERIMENTO RAPI
 T('niente più "Oggi in numeri" (resta lo sport outdoor)',!/OGGI IN NUMERI/.test(txt)&&!!D.getElementById('home-sport')&&/SPORT OUTDOOR/.test(D.getElementById('home-sport').textContent));
 const g=D.getElementById('home-kpi');T('griglia OGGI con 6 riquadri',!!g&&g.querySelectorAll('.hk-t').length===6);
 const kids=[...wr.children],ix=(e)=>kids.indexOf(e);
-T('ordine: coach, oggi, griglia, sport, obiettivo',ix(wr.querySelector('.coach-card'))<ix(D.getElementById('home-pill'))&&ix(D.getElementById('home-pill'))<ix(g)&&ix(g)<ix(D.getElementById('home-sport'))&&ix(D.getElementById('home-sport'))<ix(kids.find(c=>/PROGRESSO OBIETTIVO/.test(c.textContent.slice(0,60)))));
+const gl=D.getElementById('homeGoal');T('ordine: coach, oggi, obiettivo, griglia, sport',ix(wr.querySelector('.coach-card'))<ix(D.getElementById('home-pill'))&&ix(D.getElementById('home-pill'))<(gl?ix(gl):ix(g))&&(gl?ix(gl)<ix(g):true)&&ix(g)<ix(D.getElementById('home-sport')));
 // peso dalla finestrella
 const d=w.eval('currentDateStr');w.__qe('w');let i=D.getElementById('qW');T('tocco su Peso: finestrella con un campo',!!D.getElementById('qeOv')&&!!i);
 i.value='81,6';w.__qeSave('quickLogW');T('peso salvato e finestra chiusa',w.ST.h.some(x=>x.d===d&&x.w===81.6)&&!D.getElementById('qeOv'));

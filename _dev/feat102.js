@@ -45,7 +45,7 @@ w.ST.lang='en';w.render();T('EN',/WHY ARE YOU HERE/.test(app().textContent));w.S
 // ── Home ──
 w.ST.p=P||p;w.AU.profile=PR||w.AU.profile;w.AU.user=U||'U';w.ST.tab='home';w.ST.sheet=null;w.ST.aWo=null;w.render();
 const pill=D.getElementById('home-pill'),k=D.getElementById('home-kpi');
-T('Home: riquadri sotto la card di oggi',!!pill&&!!k&&pill.nextElementSibling===k);
+T('Home: riquadri sotto la card di oggi',!!pill&&!!k&&(pill.nextElementSibling===k||(pill.nextElementSibling&&pill.nextElementSibling.id==='homeGoal'&&pill.nextElementSibling.nextElementSibling===k)));
 T('Home: card grande di oggi',/class="home-hero"/.test(src)&&/__heroArt/.test(src));
 T('serie: "già compilato con l\'ultima volta"',/Già compilato con l'ultima volta/.test(src));
 console.log('feat102  ok='+ok+' fail='+fail);process.exit(fail?1:0);
