@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION133-BOOT**
+Versione attuale: **build-SESSION134-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Database esercizi (S134)**: gli esercizi sono in `exercises_db.js` (`window.EX_DB`, caricato prima dell'app come `food_db.js` e `body_svg.js`); nel sorgente resta `EX = window.EX_DB || {}`. 45 esercizi nuovi (233 in tutto): corpo libero/casa, cardio a corpo libero, manubri e kettlebell, mobilità, con passi e consigli IT/EN. Per aggiungerne: nuova voce in `exercises_db.js` con id unico e prefisso del gruppo. Il harness dei test carica anche questo file.
 - **Peso, sonno, corpo libero ed elastici (S133)**: casella Peso in Home: se non è di oggi mostra «ultimo, di ieri / di N giorni fa» e la finestra parte vuota con l'ultimo peso come suggerimento. `quickLogS` accetta la virgola (6,5). `getExerciseUnit` avvolto: esercizi con elastico (non cavo) o a corpo libero senza attrezzi → unità `reps` (si contano le ripetizioni, come Nike Training Club). Con l'elastico `#bandLv` fa scegliere la resistenza (leggera/media/forte/molto forte, salvata in `ST.p.bandLvl`). Negli esercizi in kg si può scrivere 0: la serie viene registrata con le sole ripetizioni (`bw: true`).
 - **Giro completo (S132)**: controllate con schermate tutte le pagine (Home, Allenati, allenamento in corso/serie/recupero/fine, Dieta, Progressi, Configurazione, Profilo, Coach, Invita, Spesa, Classifica, Altro, registrazione e domande). Corretti: Progressi › Allenamenti vuoto (il messaggio «Nessun dato» veniva nascosto insieme al resto), pulsante «Analisi» a fine allenamento (testo che andava a capo; ora apre Progressi › Allenamenti), benvenuto con figura anatomica al posto dell'omino.
 - **Pulizia (S131)**: tolte con un analizzatore JS (acorn) 37 funzioni `window.*` mai chiamate o sovrascritte senza essere riusate (vecchio `getTourSteps`, `renderShare`, `buildWeeklyPlan`, condivisioni vecchie, `logWeight`/`logSleep` vecchi, ecc.); circa 42 KB in meno. I vecchi test sul testo del tour vecchio ora controllano il tour attuale.

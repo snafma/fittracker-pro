@@ -10,6 +10,7 @@ Object.defineProperty(w.navigator,'serviceWorker',{value:{register:()=>Promise.r
 w.DB={s:async()=>{},g:async()=>null};w.SS={};
 const inj=c=>{const s=w.document.createElement('script');s.textContent=c;w.document.body.appendChild(s);};
 inj(fs.readFileSync(require('path').join(__dirname,'..','body_svg.js'),'utf8'));
+inj(fs.readFileSync(require('path').join(__dirname,'..','exercises_db.js'),'utf8'));
 inj(fs.readFileSync(require('fs').existsSync(require('path').join(__dirname,'food_db.js'))?require('path').join(__dirname,'food_db.js'):require('path').join(__dirname,'..','food_db.js'),'utf8'));
 [...html.matchAll(/<script(?![^>]*type=.module.)(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)].forEach(m=>inj(m[1]));
 w.AU={user:'U',profile:{sx:'m',ht:178,ag:40}};w.ST=w.defST();w.ST.langChosen=true;
