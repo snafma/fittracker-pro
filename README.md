@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION132-BOOT**
+Versione attuale: **build-SESSION133-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Peso, sonno, corpo libero ed elastici (S133)**: casella Peso in Home: se non è di oggi mostra «ultimo, di ieri / di N giorni fa» e la finestra parte vuota con l'ultimo peso come suggerimento. `quickLogS` accetta la virgola (6,5). `getExerciseUnit` avvolto: esercizi con elastico (non cavo) o a corpo libero senza attrezzi → unità `reps` (si contano le ripetizioni, come Nike Training Club). Con l'elastico `#bandLv` fa scegliere la resistenza (leggera/media/forte/molto forte, salvata in `ST.p.bandLvl`). Negli esercizi in kg si può scrivere 0: la serie viene registrata con le sole ripetizioni (`bw: true`).
 - **Giro completo (S132)**: controllate con schermate tutte le pagine (Home, Allenati, allenamento in corso/serie/recupero/fine, Dieta, Progressi, Configurazione, Profilo, Coach, Invita, Spesa, Classifica, Altro, registrazione e domande). Corretti: Progressi › Allenamenti vuoto (il messaggio «Nessun dato» veniva nascosto insieme al resto), pulsante «Analisi» a fine allenamento (testo che andava a capo; ora apre Progressi › Allenamenti), benvenuto con figura anatomica al posto dell'omino.
 - **Pulizia (S131)**: tolte con un analizzatore JS (acorn) 37 funzioni `window.*` mai chiamate o sovrascritte senza essere riusate (vecchio `getTourSteps`, `renderShare`, `buildWeeklyPlan`, condivisioni vecchie, `logWeight`/`logSleep` vecchi, ecc.); circa 42 KB in meno. I vecchi test sul testo del tour vecchio ora controllano il tour attuale.
 - **Sfide e medaglie (S130)**: `__challenges(mese)` riscritta: sempre gli allenamenti del mese (3,6 × sessioni, ~85% del piano) + 4 sfide scelte ogni mese in modo diverso (seme = mese) tra passi, acqua, pesate, volume (+5% sul mese prima), cardio/attività, «Cosa vuoi fare?», misure, calorie, pasti segnati. `__chAward` salva le medaglie come `{d, t, ic}` (le vecchie solo data restano leggibili) e chiama `__celebrate` → `#celeb` a schermo intero con coriandoli e medaglia, chiuso solo dall'utente (più medaglie in fila). Nelle sfide c'è lo storico di tutte le medaglie con la data. **Correzione**: `medals`, `setLog` e `remDismiss` ora vengono salvati online (prima si perdevano e la medaglia poteva essere rifesteggiata).
