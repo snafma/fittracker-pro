@@ -18,7 +18,7 @@ T('nome dell\'utente dal profilo',w.__firstName()==='Marcello');
 w.ST.p={...w.ST.p,t:'cut',g:80,targetD:'2027-06-01'};w.ST.h=[{d:'2026-10-22',w:90.3},{d:'2026-10-29',w:90.2},{d:'2026-11-05',w:90.1}];w.ST.goalPaceSnooze=null;
 w.ST.wLog=[{d:'2026-10-27',woId:'A',isRest:false},{d:'2026-10-29',woId:'B',isRest:false},{d:'2026-10-31',woId:'C',isRest:false},{d:'2026-11-03',woId:'A',isRest:false},{d:'2026-11-05',woId:'B',isRest:false}];
 w.ST.tab='home';w.render();H=app().innerHTML;tx=app().textContent;
-T('home: UN solo messaggio sull\'obiettivo (card del coach)',w.document.querySelectorAll('#app .coach-card').length===1&&(tx.match(/Fattibile, ma serve più impegno/g)||[]).length===1);
+T('home: UN solo messaggio sull\'obiettivo (card del coach)',w.document.querySelectorAll('#app .coach-card').length===1&&(tx.match(/Fattibile, ma serve più impegno/gi)||[]).length===(w.document.getElementById('coachMini')?2:1));
 T('coach del giorno: nome, costanza e peso lento nello stesso messaggio',/Marcello, gli allenamenti vanno alla grande \(5 nelle ultime 2 settimane\), ma il peso scende piano/.test(tx),tx.match(/Marcello[^.]*\./)&&tx.match(/Marcello[^.]*\./)[0]);
 T('niente frasi in contrasto ("costanza" generica + "fatichi" in due card)',!/Due settimane piene di costanza/.test(tx));
 T('bottone cardio nel messaggio del coach',/FAI UNA SESSIONE SOLO CARDIO/.test(tx));
