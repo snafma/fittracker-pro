@@ -17,7 +17,7 @@ T('riquadro aggiornato',/81,6/.test(D.getElementById('home-kpi').textContent)&&/
 let warned='';w.alert=(m)=>{warned=m;};w.__qe('w');D.getElementById('qW').value='abc';w.__qeSave('quickLogW');T('valore sbagliato: avviso e finestra aperta',!!warned&&!!D.getElementById('qeOv'));w.__qeClose();
 w.__qe('steps');D.getElementById('qP').value='8400';w.__qeSave('quickLogP');T('passi',w.ST.life[d].steps===8400&&/8400|8\.400/.test(D.getElementById('home-kpi').textContent));
 w.__qe('sleep');[...D.querySelectorAll('#qeOv .qe-c')].find(b=>/7,5/.test(b.textContent)).click();T('sonno con un tocco',w.ST.life[d].sleep===7.5&&!D.getElementById('qeOv'));
-const w0=w.ST.water[d]||0;D.querySelector('#home-kpi .hk-plus').click();T('acqua: + diretto',(w.ST.water[d]||0)===w0+1&&new RegExp('^💧 ACQUA'+(w0+1)).test(D.querySelector('#home-kpi .hk-t:nth-child(4)').textContent));
+const w0=w.ST.water[d]||0;D.querySelector('#home-kpi .hk-plus').click();T('acqua: + diretto',(w.ST.water[d]||0)===w0+1&&new RegExp('^(💧 )?ACQUA'+(w0+1)).test(D.querySelector('#home-kpi .hk-t:nth-child(4)').textContent));
 w.__qe('water');D.querySelector('#qeOv .qe-r').click();T('acqua: − nella finestrella',(w.ST.water[d]||0)===w0&&D.getElementById('qeWater').textContent===String(w0));w.__qeClose();
 w.ST.p.nutritionOff=true;w.render();T('dieta spenta: settimana al posto delle calorie mangiate',/SETTIMANA/.test(D.getElementById('home-kpi').textContent)&&!/MANGIATE/.test(D.getElementById('home-kpi').textContent));w.ST.p.nutritionOff=false;
 w.ST.lang='en';w.render();T('EN',/TODAY/.test(D.getElementById('home-kpi').textContent)&&/WEIGHT/.test(D.getElementById('home-kpi').textContent));w.ST.lang='it';

@@ -47,8 +47,8 @@ w.pauseWo();w.confirm=()=>true;w.closeWo();T('uscita da pausa pulisce stato',!w.
 // ── 3. HOME MASSA GRASSA / MAGRA ──
 w.ST.h=[{d:today,w:86.1}];w.ST.measures={};w.ST.measures[today]={neck:40,abdomen:92};w.ST.tab='home';w.ST.lang='it';w.render();
 const t=w.document.getElementById('app').textContent;const b=w.bodyComp();
-T('home: grassa X kg scritto',/Grassa\s*[\d.]+\s*kg/.test(t)&&t.includes(w.fmtKg(b.fatKg)));
-T('home: magra X kg scritto',/Magra\s*[\d.]+\s*kg/.test(t)&&t.includes(w.fmtKg(b.leanKg)));
+T('home: grassa X kg scritto',/Grassa\s*[\d.,]+\s*kg/.test(t)&&t.includes(String(w.fmtKg(b.fatKg)).replace('.',',')));
+T('home: magra X kg scritto',/Magra\s*[\d.,]+\s*kg/.test(t)&&t.includes(String(w.fmtKg(b.leanKg)).replace('.',',')));
 T('home: grassa/magra in una riga (S90)',!!w.document.getElementById('home-bc'));
 w.ST.lang='en';w.render();const e=w.document.getElementById('app').textContent;
 T('EN: Fat / Lean',/Fat\s*[\d.]+/.test(e)&&/Lean\s*[\d.]+/.test(e));
