@@ -15,6 +15,7 @@ T('Le mie chat: Nuova chat e Chiudi nella stessa barra',!!a&&a.querySelectorAll(
 w.ST.sheet=null;w.ST.tab='home';w.render();
 w.toggleDrawer();
 T('Altro aperto',!!D.getElementById('ftMore'));
+T('Altro è una pagina dentro la pagina (non un livello fisso)',(D.getElementById('ftMore')||{}).parentNode===D.querySelector('#app .content')&&D.getElementById('ftMore').classList.contains('mo-page'));
 T('Altro: la pagina sotto non viene bloccata (la barra in basso non si sposta su iPhone)',!/body\.more-open\{overflow:hidden/.test(src)&&getComputedStyleSafe());
 function getComputedStyleSafe(){const t=D.getElementById('ftTab');return !!t&&/position:fixed;left:0;right:0;bottom:0/.test(src);}
 w.toggleDrawer();
