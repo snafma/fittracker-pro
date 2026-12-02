@@ -27,7 +27,7 @@ const ct=w.buildWorkout('A',{...w.ST.p,cardioLevel:2},2,{},'m',{});T('S64 cardio
 w.ST.aWo=null;w.ST.p.nutritionOff=false;w.ST.tab='diet';w.render();let t=w.document.getElementById('app').textContent;
 T('S65 quick-add presente',t.includes('SEGNA COSA HAI MANGIATO'));
 T('S65 margarina nel DB',w.foodSearch('margarina',1).length>0);
-w.ST.quickMeal='pra';w.quickAddFood(w.foodSearch('pollo',1)[0].id);T('S66 pasto registrato = tuo, non saltato',(w.ST.nutri[today].own||[]).includes('pra')&&!(w.ST.nutri[today].skipped||[]).includes('pra'));
+w.ST.quickMeal='pra';w.ST.quickMealAt=Date.now();w.quickAddFood(w.foodSearch('pollo',1)[0].id);T('S66 pasto registrato = tuo, non saltato',(w.ST.nutri[today].own||[]).includes('pra')&&!(w.ST.nutri[today].skipped||[]).includes('pra'));
 w.render();t=w.document.getElementById('app').textContent;T('S67 riepilogo + SCELTO DA TE',t.includes('COSA HAI MANGIATO')&&t.includes('SCELTO DA TE'));
 // S62 nutrition off
 w.ST.p.nutritionOff=true;w.ST.tab='home';w.render();t=w.document.getElementById('app').textContent;T('S61 nutrizione off: niente KCAL OGGI',!t.includes('KCAL OGGI'));

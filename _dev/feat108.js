@@ -16,7 +16,7 @@ T('riga riassuntiva = nome del piatto',!/target/.test(col.querySelector('.ml-n')
 w.__mlToggle('pra');T('tocco: si apre',!D.getElementById('meal-pra').classList.contains('ml-closed'));
 w.render();T('resta aperto dopo un ridisegno',!D.getElementById('meal-pra').classList.contains('ml-closed'));
 const kids=[...D.querySelector('.content .wrap').children],ix=(re)=>kids.findIndex(c=>re.test(c.textContent.slice(0,80)));
-const s2=D.getElementById('dietSum'),c2=D.getElementById('meal-col');T('ordine: riepilogo, pasti, aggiungi cibo, sgarro',kids.indexOf(s2)<kids.indexOf(c2)&&kids.indexOf(c2)<ix(/SEGNA COSA HAI MANGIATO/)&&ix(/SEGNA COSA HAI MANGIATO/)<ix(/SGARRO/));
+const s2=D.getElementById('dietSum'),c2=D.getElementById('meal-col');T('ordine: riepilogo, aggiungi cibo, pasti, sgarro (S135)',kids.indexOf(s2)<ix(/SEGNA COSA HAI MANGIATO/)&&ix(/SEGNA COSA HAI MANGIATO/)<kids.indexOf(c2)&&kids.indexOf(c2)<ix(/SGARRO/)&&true&&ix(/SEGNA COSA HAI MANGIATO/)<ix(/SGARRO/));
 const mb=D.querySelector('.qf-mbtn');T('"i tuoi soliti": primi 3 + mostra altri',!mb||(/Mostra altri/.test(mb.textContent)&&D.getElementById('quickFoodResults').classList.contains('qf-less')));
 mb&&mb.click();T('mostra tutti',!D.getElementById('quickFoodResults').classList.contains('qf-less'));
 w.ST.lang='en';w.render();T('EN',/kcal left/.test(D.getElementById('dietSum').textContent)&&/TODAY'S MEALS/.test(app().textContent));w.ST.lang='it';
