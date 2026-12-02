@@ -20,7 +20,7 @@ w.__goalNext('keep');w.render();T('scelto mantenere: la card sparisce',w.ST.p.ke
 w.ST.p.keepGoal=false;w.__goalNext('bulk');T('mettere muscolo: domande aperte su Massa',!!D.getElementById('obEditWrap')&&/Mettere muscolo|Build muscle/.test(D.querySelector('#obEditWrap .on, #obEditWrap [class*=on]')?D.getElementById('obEditWrap').textContent:''));
 w.__obEditClose();w.ST.h=H;
 // pasto fatto in Home: niente cibi
-const d=w.eval('currentDateStr');w.ST.p.nutritionOff=false;w.ST.nutri[d]={k:0,p:0,c:0,f:0,logged:['col','spu','pra','spu2','cen'],skipped:[]};w.ST.tab='home';w.render();
+const d=w.eval('currentDateStr');w.ST.p.nutritionOff=false;w.ST.nutri[d]={k:0,p:0,c:0,f:0,logged:['col','sp1','spu','pra','sp2','spu2','cen'],skipped:[]};w.ST.tab='home';w.render();
 T('Home: pasto fatto senza lista cibi',!D.querySelector('.mi-home'));
 console.log('feat124  ok='+ok+' fail='+fail);process.exit(fail?1:0);
 })();
