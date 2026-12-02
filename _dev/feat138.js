@@ -19,4 +19,5 @@ T('Altro è una pagina dentro la pagina (non un livello fisso)',(D.getElementByI
 T('Altro: la pagina sotto non viene bloccata (la barra in basso non si sposta su iPhone)',!/body\.more-open\{overflow:hidden/.test(src)&&getComputedStyleSafe());
 function getComputedStyleSafe(){const t=D.getElementById('ftTab');return !!t&&/position:fixed;left:0;right:0;bottom:0/.test(src);}
 w.toggleDrawer();
+T('iPhone: html alto almeno schermo + safe area in alto (barra in basso ferma)',/html\{min-height:calc\(100% \+ env\(safe-area-inset-top/.test(src));
 console.log('feat138  ok='+ok+' fail='+fail);process.exit(fail?1:0);
