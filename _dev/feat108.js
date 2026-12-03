@@ -13,8 +13,10 @@ const meals=[...D.querySelectorAll('.ml-c')];T('5 pasti compatti con riga riassu
 T('al massimo un pasto aperto da solo',meals.filter(m=>!m.classList.contains('ml-closed')).length<=1);
 const col=D.getElementById('meal-col');T('pasto fatto: chiuso e segnato',col.classList.contains('ml-closed')&&col.classList.contains('ml-ok')&&/^✓/.test(col.querySelector('.ml-sum').textContent.trim()));
 T('riga riassuntiva = nome del piatto',!/target/.test(col.querySelector('.ml-n').textContent),col.querySelector('.ml-n').textContent);
-w.__mlToggle('pra');T('tocco: si apre',!D.getElementById('meal-pra').classList.contains('ml-closed'));
-w.render();T('resta aperto dopo un ridisegno',!D.getElementById('meal-pra').classList.contains('ml-closed'));
+// un pasto chiuso (quello dell'ora è già aperto da solo)
+const mk=['pra','cen','sp2','sp1'].find(k=>{const m=D.getElementById('meal-'+k);return m&&m.classList.contains('ml-closed')&&!m.classList.contains('ml-ok');})||'pra';
+w.__mlToggle(mk);T('tocco: si apre',!D.getElementById('meal-'+mk).classList.contains('ml-closed'),mk);
+w.render();T('resta aperto dopo un ridisegno',!D.getElementById('meal-'+mk).classList.contains('ml-closed'));
 const kids=[...D.querySelector('.content .wrap').children],ix=(re)=>kids.findIndex(c=>re.test(c.textContent.slice(0,80)));
 const s2=D.getElementById('dietSum'),c2=D.getElementById('meal-col');T('ordine: riepilogo, aggiungi cibo, pasti, sgarro (S135)',kids.indexOf(s2)<ix(/SEGNA COSA HAI MANGIATO/)&&ix(/SEGNA COSA HAI MANGIATO/)<kids.indexOf(c2)&&kids.indexOf(c2)<ix(/SGARRO/)&&true&&ix(/SEGNA COSA HAI MANGIATO/)<ix(/SGARRO/));
 const mb=D.querySelector('.qf-mbtn');T('"i tuoi soliti": primi 3 + mostra altri',!mb||(/Mostra altri/.test(mb.textContent)&&D.getElementById('quickFoodResults').classList.contains('qf-less')));
