@@ -1,0 +1,17 @@
+const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';const src=fs.readFileSync(file,'utf8');let ok=0,fail=0;
+const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
+T('versione S144+',+src.match(/build-SESSION(\d+)-BOOT/)[1]>=144);
+T('niente più date scritte a mano (AAAA-MM-GG)',!/formato AAAA-MM-GG/.test(src));
+const w=require('./harness_lib')(file);w.saveBg=()=>{};w.saveU=()=>Promise.resolve(true);const D=w.document;
+w.ST.aWo=null;w.ST.sheet=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;w.ST.p.targetD='2027-03-31';
+w.ST.lang='it';w.ST.tab='set';w.ST.setView='program';w.render();
+let f=D.getElementById('eDate');T('IT: data obiettivo in gg/mm/aaaa con calendario',!!f&&f.closest('.dtf')&&f.closest('.dtf').querySelector('.dtf-v').textContent==='31/03/2027',f&&f.closest('.dtf')&&f.closest('.dtf').textContent);
+T('il valore resta in formato interno',f.value==='2027-03-31');
+w.ST.lang='en';w.render();f=D.getElementById('eDate');T('EN: mm/dd/yyyy',f.closest('.dtf').querySelector('.dtf-v').textContent==='03/31/2027');
+w.ST.lang='it';w.ST.tab='home';w.render();
+const p=w.__askDates({title:'X',startLabel:'Inizio',endLabel:'Fine',start:'2026-12-05',end:'2026-12-04'});
+const ov=D.getElementById('dpOv');T('finestrella date con due campi calendario',!!ov&&ov.querySelectorAll('.dtf input[type=date]').length===2);
+ov.querySelector('#dpOk').onclick();T('fine prima dell\'inizio: avviso, resta aperta',!!D.getElementById('dpOv')&&/prima dell'inizio/.test(D.getElementById('dpE').textContent));
+D.getElementById('dpB').value='2026-12-12';D.getElementById('dpOk').onclick();
+p.then(r=>{T('OK restituisce inizio e fine',r&&r.start==='2026-12-05'&&r.end==='2026-12-12'&&!D.getElementById('dpOv'));
+console.log('feat144  ok='+ok+' fail='+fail);process.exit(fail?1:0);});

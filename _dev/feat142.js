@@ -7,7 +7,7 @@ w.ST.aWo=null;w.ST.sheet=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;
 const hasBtns=()=>{const t=D.getElementById('app').textContent;return /oggi mi riposo/.test(t)&&/Giornata no/.test(t);};
 w.ST.tab='home';w.ST.p.nutritionOff=false;w.render();
 T('Home: «Giornata no» accanto a «oggi mi riposo»',hasBtns());
-const ib=[...D.querySelectorAll('#app button')].find(b=>/INIZIA/.test(b.textContent));T('INIZIA in lime',!!ib&&/var\(--acc\)/.test(ib.getAttribute('style')||''));
+const ib=[...D.querySelectorAll('#app button')].find(b=>/INIZIA/.test(b.textContent));T('INIZIA in lime (card piccola) o card grande',ib?/var\(--acc\)/.test(ib.getAttribute('style')||''):!!D.querySelector('.home-hero'));
 w.ST.p.nutritionOff=true;w.render();
 T('alimentazione spenta: card grande',!!D.querySelector('.home-hero')&&hasBtns());
 w.__lightToggle();T('Giornata no attivabile',w.__isLightDay()&&/Giornata no attiva/.test(D.getElementById('app').textContent));

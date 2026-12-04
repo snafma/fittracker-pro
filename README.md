@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION143-BOOT**
+Versione attuale: **build-SESSION144-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Date facili (S144)**: blocco S144 in fondo al sorgente. `__dtfEnhance(root)` (in `__postRender`) avvolge ogni `input[type=date]` (tranne quello della topbar e `.no-dtf`) in un `label.dtf` che mostra la data nel formato della lingua (`__fmtDateL`: IT gg/mm/aaaa, EN mm/dd/yyyy) con l'icona calendario; l'input vero resta sopra, trasparente, così il tocco apre il calendario del telefono e `.value` resta AAAA-MM-GG. `__askDates({title, sub, startLabel, endLabel, start, end})` → Promise con una finestrella Nike (una o due date, controlla fine ≥ inizio); usata dalla Modalità vacanza al posto dei `prompt` con AAAA-MM-GG. Test `feat144.js`.
 - **Finestre leggibili (S143)**: `.sh-act` ha `bottom:calc(-40px - env(safe-area-inset-bottom))` invece di `0`: lo sticky si ferma al bordo del padding della `.sh` (40px + safe area), quindi la barra restava sollevata e copriva i dati (es. fine allenamento); ora sta sul fondo. `.sh{max-height:calc(100dvh - safe-area-top - 20px)}` (le finestre con max-height in linea restano così). Pulsanti della barra su una riga (`nowrap`), quelli arancioni in lime. «record battuti» al plurale (era «battutoi»). Test `feat143.js`.
 - **Giornata no sempre in Home (S142)**: la card piccola dell'allenamento (quando c'è il pasto dell'ora da segnare) ora è in stile Nike (titolo Bebas, INIZIA lime a pillola, niente emoji) e ha sotto «oggi mi riposo» + `__lightBtn()` («Giornata no») come la card grande. Con `ST.p.nutritionOff` il pasto dell'ora non rimpicciolisce più la card (`ae`). «Giornata no» attiva in lime. Test `feat142.js`.
 - **Barra in basso ferma (S140)**: nelle app installate su iPhone un difetto di WebKit fa «perdere» al riquadro visibile lo spazio della safe area in alto (~59 pt) e gli elementi `position:fixed; bottom:0` salgono di quella misura (succedeva aprendo Altro). Correzione nota: `html{min-height:calc(100% + env(safe-area-inset-top))}` (nel CSS `s110css`). Non va tolta. S141: il blocco dello scorrimento delle finestre (S129, `body.sheet-open` con `position:fixed`) ignora `#ftMore.mo-page`, così Altro scorre; era anche ciò che faceva salire la barra. Configurazione: `toggleSessVisibilitySettings` nasconde i campi con la classe `.sess-off` invece di `style.display`, che rimostrava il Focus di allenamento anche in Programma e Coach e suoni.
