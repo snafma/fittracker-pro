@@ -24,14 +24,14 @@ const cx=W.exercises[ci];const tg=parseInt(cx.reps)*60;w.ST.workoutStartTs=Date.
 const base=w.estimateWorkoutKcal(50,80,3000);
 w.ST.step=ci;w.ST.woPhase='active';w.ST.currentSet=0;w.ST.setElapsed=tg+180;w.confirm=()=>true;w.completeSet();
 const more=w.estimateWorkoutKcal(50,80,3000);
-w.ST.woCardio=null;w.ST.step=ci;w.ST.woPhase='active';w.ST.setElapsed=Math.round(tg*0.5);let asked='';w.confirm=(m)=>{asked=m;return true;};w.completeSet();
+w.ST.woCardio=null;w.ST.step=ci;w.ST.woPhase='active';w.ST.setElapsed=Math.round(tg*0.5);let asked='';w.__askChoice=(o)=>{asked=o.title+' '+o.text;return{then:(f)=>f('stop')}};w.completeSet();
 const less=w.estimateWorkoutKcal(50,80,3000);
 T('cardio più lungo del previsto → più kcal',more>base&&more>less,`${less} < ${base} < ${more}`);
 T('stesso tempo totale: con meno cardio meno kcal',less<more);
-T('finisci molto prima → "sei sicuro? non mollare"',/Stai terminando prima/.test(asked)&&/non mollare/.test(asked));
-w.ST.woCardio=null;w.ST.step=ci;w.ST.woPhase='active';w.ST.setElapsed=60;w.confirm=()=>false;w.completeSet();
-T('"Annulla" → il cardio continua',w.ST.woPhase==='active'&&w.ST.step===ci&&!w.ST.woCardio);
-w.ST.lang='en';asked='';w.confirm=(m)=>{asked=m;return true;};w.completeSet();T('avviso EN',/don't give up/.test(asked));w.ST.lang='it';
+T('finisci molto prima → "sei sicuro? non mollare"',/STAI TERMINANDO PRIMA/.test(asked)&&/non mollare/.test(asked));
+w.ST.woCardio=null;w.ST.step=ci;w.ST.woPhase='active';w.ST.setElapsed=60;w.__askChoice=()=>({then:(f)=>f('go')});w.completeSet();
+T('"Continuo" → il cardio continua',w.ST.woPhase==='active'&&w.ST.step===ci&&!w.ST.woCardio);
+w.ST.lang='en';asked='';w.__askChoice=(o)=>{asked=o.title+' '+o.text;return{then:(f)=>f('go')}};w.completeSet();T('avviso EN',/don't give up/.test(asked));w.ST.lang='it';
 // riepilogo finale
 w.ST.woCardio=null;w.ST.step=ci;w.ST.woPhase='active';w.ST.setElapsed=tg+180;w.confirm=()=>true;w.completeSet();
 w.ST.step=W.exercises.length-1;w.ST.woPhase='ready';w.advanceExercise();
