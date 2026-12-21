@@ -7,6 +7,9 @@ const d=w.currentDateStr;
 const x=w.__hkParse(`d=${d}T07:30:00+01:00;w=85,6;s=8.540;z=26100`);
 T('lettura dei dati del Comando rapido (virgole e punti italiani)',x&&x.d===d&&x.w===85.6&&x.s===8540&&x.z===7.5,JSON.stringify(x));
 T('dati non validi ignorati',w.__hkParse('ciao')===null);
+T('S153: peso di un altro giorno ignorato',w.__hkParse(`d=${d};w=85,6;wd=2020-01-01;s=10`).w===null&&w.__hkParse(`d=${d};w=85,6;wd=${d}`).w===85.6);
+T('S153: peso solo di oggi nella descrizione',/Tipo Peso, Data di inizio è oggi/.test(w.__hkPrompt({uid:'U',rt:'R'})));
+T('S153: più controlli al rientro',/12e3|12000/.test(src)&&/25e3|25000/.test(src));
 // import dal cloud
 w.AU.user=w.AU.user||'u1';
 const cloud={hkInbox:`d=${d}T07:30:00+01:00;w=85,6;s=8540;z=7,5`};w.DB={g:async()=>cloud,s:async()=>({ok:true})};
@@ -14,7 +17,7 @@ w.ST.hk={on:true};w.ST.h=(w.ST.h||[]).filter(h=>h.d!==d);
 w.__hkCheck().then(async()=>{
  T('peso, passi e sonno importati',w.ST.h.some(h=>h.d===d&&h.w===85.6)&&w.ST.life[d].steps===8540&&w.ST.life[d].sleep===7.5);
  w.ST.tab='home';w.render();const h=D.getElementById('hkHome');
- T('Home: esito «importati oggi» con i valori',!!h&&/Importati oggi/.test(h.textContent)&&/85,6 kg/.test(h.textContent)&&!h.querySelector('.hkc-b'));
+ T('Home: esito «importati oggi» con i valori',!!h&&/Importati oggi/.test(h.textContent)&&/85,6 kg/.test(h.textContent)&&/Sincronizza/.test(h.querySelector('.hkc-b').textContent));
  const tags=[...D.querySelectorAll('#home-kpi .hk-src')].map(b=>b.closest('.hk-t').getAttribute('onclick'));
  T('Home: etichetta SALUTE su peso, passi e sonno importati',tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
  w.ST.life[d].steps=9000;w.render();T('cambiato a mano: etichetta tolta solo lì',D.querySelectorAll('#home-kpi .hk-src').length===2);w.ST.life[d].steps=8540;
