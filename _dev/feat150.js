@@ -15,10 +15,17 @@ w.__hkCheck().then(async()=>{
  T('peso, passi e sonno importati',w.ST.h.some(h=>h.d===d&&h.w===85.6)&&w.ST.life[d].steps===8540&&w.ST.life[d].sleep===7.5);
  w.ST.tab='home';w.render();const h=D.getElementById('hkHome');
  T('Home: esito «importati oggi» con i valori',!!h&&/Importati oggi/.test(h.textContent)&&/85,6 kg/.test(h.textContent)&&!h.querySelector('.hkc-b'));
+ const tags=[...D.querySelectorAll('#home-kpi .hk-src')].map(b=>b.closest('.hk-t').getAttribute('onclick'));
+ T('Home: etichetta SALUTE su peso, passi e sonno importati',tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
+ w.ST.life[d].steps=9000;w.render();T('cambiato a mano: etichetta tolta solo lì',D.querySelectorAll('#home-kpi .hk-src').length===2);w.ST.life[d].steps=8540;
+ w.AU.user&&0;const pr=w.__hkPrompt({uid:'U1',rt:'RT1'});T('descrizione per «Descrivi un comando rapido» con indirizzi e codice',/FitTracker Salute/.test(pr)&&/ft_u_U1/.test(pr)&&/refresh_token = RT1/.test(pr)&&/PATCH/.test(pr));
  w.ST.hk.d='2020-01-01';w.render();const h2=D.getElementById('hkHome');
  T('Home: non arrivati → «Riprova»',!!h2&&/non sono ancora arrivati/.test(h2.textContent)&&!!h2.querySelector('.hkc-b'));
  const n=w.ST.h.length;await w.__hkCheck();T('stesso invio non reimportato due volte',w.ST.h.length===n);
- w.ST.tab='set';w.ST.setView='integr';w.render();T('Configurazione › Integrazioni: istruzioni del Comando rapido',!!D.getElementById('hkSet')&&/FitTracker Salute/.test(D.getElementById('hkSet').textContent));
+ w.ST.tab='set';w.ST.setView='program';w.render();T('non compare nelle altre sezioni di Configurazione',!D.getElementById('hkSet'));
+ w.ST.setView='integr';w.render();T('Integrazioni: riga «Salute automatica» da toccare',!!D.getElementById('hkSet')&&/Salute automatica/.test(D.getElementById('hkSet').textContent));
+ w.__hkPop();const pp=D.getElementById('hkPop');T('tocco: finestra con le istruzioni',!!pp&&/FitTracker Salute/.test(pp.textContent)&&!!pp.querySelector('.hkp-s'));
+ w.__hkPop();T('ritocco / Chiudi: si chiude',!D.getElementById('hkPop'));
  T('salvataggio conserva l\'esito',/hk:\s*ST\.hk\s*\|\|\s*null/.test(src));
  console.log('feat150  ok='+ok+' fail='+fail);process.exit(fail?1:0);
 });
