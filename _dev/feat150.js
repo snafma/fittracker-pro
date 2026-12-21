@@ -31,7 +31,7 @@ w.__hkCheck().then(async()=>{
  w.ST.setView='integr';w.render();T('Integrazioni: riga «Salute automatica» da toccare',!!D.getElementById('hkSet')&&/Salute automatica/.test(D.getElementById('hkSet').textContent));
  w.__hkPop();const pp=D.getElementById('hkPop');T('tocco: finestra con le istruzioni',!!pp&&/FitTracker Salute/.test(pp.textContent)&&!!pp.querySelector('.hkp-s'));
  w.__hkPop();T('ritocco / Chiudi: si chiude',!D.getElementById('hkPop'));
- T('S152: senza link del comando pronto, niente «modo facile»',(w.__hkPop(),!D.getElementById('hkEasy'))&&(w.__hkPop(),true));
+ w.__hkPop();const ez=D.getElementById('hkEasy');T('S154: modo facile con codice e link iCloud',!!ez&&/icloud\.com\/shortcuts\/3e8ff33b/.test(ez.innerHTML)&&/__hkCopy\('rt'\)/.test(ez.innerHTML));w.__hkPop();
  T('salvataggio conserva l\'esito',/hk:\s*ST\.hk\s*\|\|\s*null/.test(src));
  console.log('feat150  ok='+ok+' fail='+fail);process.exit(fail?1:0);
 });
