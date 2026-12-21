@@ -89,7 +89,7 @@ w.ST.p.cardioMode='run';w.ST.wLog=[{d:'2026-11-03',woId:'B',t:'GAMBE',isRest:fal
 w.ST.p.cardioMode='bike';w.ST.wLog=[{d:'2026-11-04',woId:'A',t:'PETTO',isRest:false,dur:45}];cw=w.buildWorkout('CARDIO',w.ST.p,3,{},'m',{});T('come extra dopo i pesi: più corto',cw.mainMin<30,cw.mainMin);
 w.ST.cardioFit={i:1,ok:0};cw=w.buildWorkout('CARDIO',{...w.ST.p},3,{},'m',{});T('tarato su com\'è andata (livello basso → più corto)',cw.mainMin<21,cw.mainMin);w.ST.cardioFit=null;
 // flusso completo cardio
-w.ST.wLog=[];w.ST.wHistory={};w.startWo('CARDIO');w.ST.woPaused=null;
+w.ST.wLog=[];w.ST.wHistory={};w.__askChoice=()=>({then:(f)=>f('normal')});w.startWo('CARDIO');w.ST.woPaused=null;
 T('avvio cardio',w.ST.aWo==='CARDIO'&&w.getWo().name==='SOLO CARDIO');
 w.ST.step=1;w.ST.woPhase='ready';w.render();T('schermata cardio senza "sostituisci"',!/SOSTITUISCI QUESTO/.test(app().textContent));
 w.ST.step=2;w.ST.woPhase='exercise_done';w.ST.workoutStartTs=Date.now()-28*6e4;w.advanceExercise();

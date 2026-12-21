@@ -9,7 +9,7 @@ set('2027-06-01',[{d:'2026-10-22',w:90.3},{d:'2026-10-29',w:90.2},{d:'2026-11-05
 let a=card('home'),b=card('coach','tips'),c=card('body');
 T('stessa card in Home, AI Coach › Consigli e Progressi',a.n===1&&b.n===1&&c.n===1&&a.c.textContent===b.c.textContent&&b.c.textContent===c.c.textContent);
 T('fattibile ma lento → bordo ARANCIONE',/border-left:4px solid var\(--ora\)/.test(a.c.getAttribute('style')));
-T('stile Progressi: etichetta, target, testo col nome, ritmo/mancano/giorni',/Fattibile/.test(a.c.textContent)&&/Target/.test(a.c.textContent)&&/Marcello/.test(a.c.textContent)&&/Ritmo attuale/.test(a.c.textContent)&&/Giorni a target/.test(a.c.textContent));
+T('stile Progressi: etichetta, target, testo col nome, ritmo/mancano/giorni',/Fattibile/.test(a.c.textContent)&&/Target/.test(a.c.textContent)&&/Marcello/.test(a.c.textContent)&&/Ritmo attuale/.test(a.c.textContent)&&/Giorni alla data/.test(a.c.textContent));
 // rosso: impossibile
 set('2026-12-01',[{d:'2026-10-22',w:90.3},{d:'2026-11-05',w:90.1}]);a=card('home');T('impossibile → bordo ROSSO',/var\(--red\)/.test(a.c.getAttribute('style'))&&/Impossibile/.test(a.c.textContent));
 // verde: in linea

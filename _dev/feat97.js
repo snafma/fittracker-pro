@@ -45,8 +45,8 @@ w.ST.tab='work';w.ST.wLog=[];try{w.startWo('A')}catch(_){}
 if(!w.ST.aWo){w.ST.aWo='A';w.ST.step=0;w.ST.woPhase='ready';w.ST.currentSet=0;}
 const W=w.getWo();let k=W.exercises.findIndex(e=>!e.isWarmup&&!e.isCooldown&&!e.circ&&!e.isBonus);w.ST.step=k;w.ST.woPhase='ready';w.ST.currentSet=0;w.render();
 const sb=[...app().querySelectorAll('button')].find(b=>/__skipEx\(\)/.test(b.getAttribute('onclick')||''));T('allenamento: "Salta questo esercizio"',!!sb);
-let msg='';w.confirm=(m)=>{msg=m;return false;};w.__skipEx();T('avviso: non saltare, fai meno ripetizioni',/non saltare/.test(msg)&&/meno ripetizioni/.test(msg)&&w.ST.step===k);
-w.confirm=()=>true;const exId=W.exercises[k].id;const vol0=w.ST.currVol||0;w.__skipEx();
+let msg='';w.__askChoice=(o)=>{msg=o.text;return{then:(f)=>f('do')}};w.__skipEx();T('avviso: non saltare, fai meno ripetizioni',/Saltare/.test(msg)&&/meno ripetizioni/.test(msg)&&w.ST.step===k);
+w.__askChoice=()=>({then:(f)=>f('skip')});const exId=W.exercises[k].id;const vol0=w.ST.currVol||0;w.__skipEx();
 T('saltato: registrato e si passa al prossimo',w.ST.exSkip[exId]&&w.ST.exSkip[exId].d===w.eval('currentDateStr')&&w.ST.step===k+1);
 T('saltato: niente volume aggiunto (calorie e totale)',(w.ST.currVol||0)===vol0);
 w.ST.aWo=null;w.ST.exSkip[exId].d='2026-11-01';w.ST.aWo='A';w.ST.step=k;w.ST.woPhase='ready';w.render();
