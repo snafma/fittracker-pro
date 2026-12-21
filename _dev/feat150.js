@@ -19,6 +19,8 @@ w.__hkCheck().then(async()=>{
  T('Home: etichetta SALUTE su peso, passi e sonno importati',tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
  w.ST.life[d].steps=9000;w.render();T('cambiato a mano: etichetta tolta solo lì',D.querySelectorAll('#home-kpi .hk-src').length===2);w.ST.life[d].steps=8540;
  w.AU.user&&0;const pr=w.__hkPrompt({uid:'U1',rt:'RT1'});T('descrizione per «Descrivi un comando rapido» con indirizzi e codice',/FitTracker Salute/.test(pr)&&/ft_u_U1/.test(pr)&&/refresh_token = RT1/.test(pr)&&/PATCH/.test(pr));
+ T('S152: descrizione a passi, POST senza intestazioni, graffe singole',/NESSUNA intestazione/.test(pr)&&/Metodo POST/.test(pr)&&/Metodo PATCH/.test(pr)&&pr.includes('"}}}}}}')&&!pr.includes('{{')&&/\n8\. /.test(pr));
+ w.ST.lang='en';const pe=w.__hkPrompt({uid:'U1',rt:'RT1'});T('S152: descrizione inglese',/NO headers/.test(pe)&&/ft_u_U1/.test(pe));w.ST.lang='it';
  w.ST.hk.d='2020-01-01';w.render();const h2=D.getElementById('hkHome');
  T('Home: non arrivati → «Riprova»',!!h2&&/non sono ancora arrivati/.test(h2.textContent)&&!!h2.querySelector('.hkc-b'));
  const n=w.ST.h.length;await w.__hkCheck();T('stesso invio non reimportato due volte',w.ST.h.length===n);
@@ -26,6 +28,7 @@ w.__hkCheck().then(async()=>{
  w.ST.setView='integr';w.render();T('Integrazioni: riga «Salute automatica» da toccare',!!D.getElementById('hkSet')&&/Salute automatica/.test(D.getElementById('hkSet').textContent));
  w.__hkPop();const pp=D.getElementById('hkPop');T('tocco: finestra con le istruzioni',!!pp&&/FitTracker Salute/.test(pp.textContent)&&!!pp.querySelector('.hkp-s'));
  w.__hkPop();T('ritocco / Chiudi: si chiude',!D.getElementById('hkPop'));
+ T('S152: senza link del comando pronto, niente «modo facile»',(w.__hkPop(),!D.getElementById('hkEasy'))&&(w.__hkPop(),true));
  T('salvataggio conserva l\'esito',/hk:\s*ST\.hk\s*\|\|\s*null/.test(src));
  console.log('feat150  ok='+ok+' fail='+fail);process.exit(fail?1:0);
 });
