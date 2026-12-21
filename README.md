@@ -5,11 +5,12 @@ Si installa sul telefono come una vera app e funziona anche offline.
 
 👉 **Apri l'app:** https://snafma.github.io/fittracker-pro/
 
-Versione attuale: **build-SESSION148-BOOT**
+Versione attuale: **build-SESSION149-BOOT**
 
 ## Funzionalità
 
 ### Allenamento
+- **Riposo dopo il solo cardio (S149)**: `logRestDay` (ora `async`, con `__askChoice` «Sì, oggi riposo / No, mi alleno») ignora le voci `CARDIO` e parziali nel controllo «hai già registrato un allenamento», poi ridisegna. Test in `feat148.js`.
 - **Altro resta su Altro (S148)**: `toggleDrawer` con la barra in basso: se «Altro» è già aperto non lo chiude più (torna in cima); si chiude con ✕ o con un'altra voce. Test `feat148.js`.
 - **Solo cardio in Home (S147)**: blocco S147. In `#home-pill`, sotto la riga «oggi mi riposo / Giornata no», un pulsante a tutta larghezza `.cdx-b` → `startWo('CARDIO')` («Oggi solo cardio», «Fai ancora cardio» se già fatto). `__cdDoneToday()`: cardio fatti oggi; card `.cdx` «Cardio fatto oggi» (minuti, kcal) in Home (`#cdxHome`, sotto `#home-pill`) e in Allenati (`#cdxWork`, dopo la card di oggi). Avviso obiettivo con data passata senza «∞ kg/sett». Test `feat147.js`.
 - **Cardio su misura, esercizi in Allenati, salta esercizio, PDF (S146)**: blocco S146. `__cdToday()` = minuti di «solo cardio» fatti oggi: `buildWorkout` li toglie dal cardio a fine scheda (sotto 5 min sparisce). `startWo('CARDIO')` chiede «Vuoi spingere?» (`ST.__cardioPush`: push/normal/light) e `__buildCardio` adatta i minuti (spinta ×1,35, ×1,2 se oggi hai già fatto pesi; tetto 45/30 min, HIIT ≤ 24; leggero ×0,7). Macchina: card `#cdSet` nella schermata dell'esercizio cardio (tapis: velocità/pendenza; cyclette/vogatore/ellittica/scale: livello 1-20) salvata in `ST.p.cardioSet`; `__cardioMet(x)` (formule ACSM per il tapis) è usata da `metOf` (S100) → kcal del cardio. Allenati: in ogni scheda `.wkx` con la lista completa (serie × ripetizioni · riposo; tocco → `openSwap(slot)`), quella di oggi aperta; «Personalizza» (`__wkCustomize`) apre l'editor schede con una copia (serie, ripetizioni, riposo modificabili), le schede tue «Modifica la scheda». Salta esercizio (`__skipExBtn`) anche durante la serie e nel recupero, con `__askChoice` «Sei sicuro?»; ferma i timer. PDF: `__pdfTxt` (applicato a ogni `n.text`) toglie emoji e caratteri fuori dal set latino che jsPDF mostrava come «Ø<ßËþ»; numerazione esercizi senza buchi, cardio senza «reps» e senza righe del peso, testi IT/EN. Test `feat146.js`.

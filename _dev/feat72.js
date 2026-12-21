@@ -10,7 +10,7 @@ const today=w.currentDateStr;w.ST.tab='home';w.render();
 // inserimenti di fila come stamattina: sonno, peso, allenamento saltato
 w.document.getElementById('qS').value='7';w.quickLogS();
 w.document.getElementById('qW').value='88.4';w.quickLogW();
-w.logRestDay&&w.logRestDay();
+w.__askChoice=()=>Promise.resolve('rest');w.logRestDay&&w.logRestDay();
 await wait(1500);
 T('cloud ha il sonno',cloud&&cloud.life&&cloud.life[today]&&cloud.life[today].sleep===7);
 T('cloud ha il peso',cloud&&cloud.h.some(x=>x.d===today&&x.w===88.4));
