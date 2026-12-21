@@ -8,7 +8,6 @@ const x=w.__hkParse(`d=${d}T07:30:00+01:00;w=85,6;s=8.540;z=26100`);
 T('lettura dei dati del Comando rapido (virgole e punti italiani)',x&&x.d===d&&x.w===85.6&&x.s===8540&&x.z===7.5,JSON.stringify(x));
 T('dati non validi ignorati',w.__hkParse('ciao')===null);
 T('S153: peso di un altro giorno ignorato',w.__hkParse(`d=${d};w=85,6;wd=2020-01-01;s=10`).w===null&&w.__hkParse(`d=${d};w=85,6;wd=${d}`).w===85.6);
-T('S153: peso solo di oggi nella descrizione',/Tipo Peso, Data di inizio è oggi/.test(w.__hkPrompt({uid:'U',rt:'R'})));
 T('S153: più controlli al rientro',/12e3|12000/.test(src)&&/25e3|25000/.test(src));
 // import dal cloud
 w.AU.user=w.AU.user||'u1';
@@ -21,9 +20,6 @@ w.__hkCheck().then(async()=>{
  const tags=[...D.querySelectorAll('#home-kpi .hk-src')].map(b=>b.closest('.hk-t').getAttribute('onclick'));
  T('Home: etichetta SALUTE su peso, passi e sonno importati',tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
  w.ST.life[d].steps=9000;w.render();T('cambiato a mano: etichetta tolta solo lì',D.querySelectorAll('#home-kpi .hk-src').length===2);w.ST.life[d].steps=8540;
- w.AU.user&&0;const pr=w.__hkPrompt({uid:'U1',rt:'RT1'});T('descrizione per «Descrivi un comando rapido» con indirizzi e codice',/FitTracker Salute/.test(pr)&&/ft_u_U1/.test(pr)&&/refresh_token = RT1/.test(pr)&&/PATCH/.test(pr));
- T('S152: descrizione a passi, POST senza intestazioni, graffe singole',/NESSUNA intestazione/.test(pr)&&/Metodo POST/.test(pr)&&/Metodo PATCH/.test(pr)&&pr.includes('"}}}}}}')&&!pr.includes('{{')&&/\n8\. /.test(pr));
- w.ST.lang='en';const pe=w.__hkPrompt({uid:'U1',rt:'RT1'});T('S152: descrizione inglese',/NO headers/.test(pe)&&/ft_u_U1/.test(pe));w.ST.lang='it';
  w.ST.hk.d='2020-01-01';w.render();const h2=D.getElementById('hkHome');
  T('Home: non arrivati → «Riprova»',!!h2&&/non sono ancora arrivati/.test(h2.textContent)&&!!h2.querySelector('.hkc-b'));
  const n=w.ST.h.length;await w.__hkCheck();T('stesso invio non reimportato due volte',w.ST.h.length===n);
@@ -31,7 +27,14 @@ w.__hkCheck().then(async()=>{
  w.ST.setView='integr';w.render();T('Integrazioni: riga «Salute automatica» da toccare',!!D.getElementById('hkSet')&&/Salute automatica/.test(D.getElementById('hkSet').textContent));
  w.__hkPop();const pp=D.getElementById('hkPop');T('tocco: finestra con le istruzioni',!!pp&&/FitTracker Salute/.test(pp.textContent)&&!!pp.querySelector('.hkp-s'));
  w.__hkPop();T('ritocco / Chiudi: si chiude',!D.getElementById('hkPop'));
- w.__hkPop();const ez=D.getElementById('hkEasy');T('S154: modo facile con codice e link iCloud',!!ez&&/icloud\.com\/shortcuts\/3e8ff33b/.test(ez.innerHTML)&&/__hkCopy\('rt'\)/.test(ez.innerHTML));w.__hkPop();
+w.ST.hk.on=false;w.__hkPop();let pp2=D.getElementById('hkPop');T('S155: da attivare: codice, comando iCloud, orari, automazioni, «Attiva»',!!pp2&&/icloud\.com\/shortcuts\/3e8ff33b/.test(pp2.innerHTML)&&/__hkCopy\('rt'\)/.test(pp2.innerHTML)&&pp2.querySelectorAll('.hks-ch').length===3&&/Attiva e prova/.test(pp2.textContent)&&!/Descrivi un comando/.test(pp2.textContent)&&!/PROCEDURA MANUALE/.test(pp2.textContent));
+ w.__hkHourAdd('09:15');w.__hkHourAdd('10:00');pp2=D.getElementById('hkPop');T('S155: massimo 4 orari',w.ST.hk.hours.length===4&&pp2.querySelectorAll('.hks-ch').length===4&&!pp2.querySelector('.hks-add'));
+ w.__hkHourDel('09:15');T('S155: togli un orario',w.ST.hk.hours.length===3&&!!D.querySelector('#hkPop .hks-add'));w.__hkPop(true);
+ w.ST.hk.on=true;w.ST.hk.d=d;w.__hkPop();pp2=D.getElementById('hkPop');T('S155: attiva: stato, Sincronizza, Controlla, orari, Disattiva',!!pp2&&/Dati di oggi arrivati/.test(pp2.textContent)&&/Sincronizza ora/.test(pp2.textContent)&&/Controlla/.test(pp2.textContent)&&!!pp2.querySelector('.hks-off'));w.__hkPop(true);
+ T('S155: orari conservati quando arrivano i dati',/Object\.assign\(ST\.hk,/.test(src.replace(/\s/g,'').replace('Object.assign(ST.hk,','Object.assign(ST.hk,'))||/Object\.assign\(ST\.hk,/.test(src));
+ w.location={href:''};const r0=w.ST.hk.wait;w.__hkRetry();const t1=w.ST.hk.wait;w.__hkRetry();T('S155: sincronizza al massimo una volta al minuto',t1>0&&w.ST.hk.wait===t1&&w.__hkBusy());
+ w.ST.tab='home';w.render();const hb=D.querySelector('#hkHome .hkc-b');T('S155: Home mostra «In corso…» e blocca il pulsante',!!hb&&hb.disabled&&/In corso/.test(hb.textContent));w.ST.hk.wait=0;
+ w.ST.tab='set';w.ST.setView='integr';w.render();const tit=[...D.querySelectorAll('.content .card .bebas')].map(b=>b.textContent.trim());T('S155: Integrazioni senza i vecchi import di Salute, con «Esporta i tuoi dati»',!tit.some(t=>/APPLE HEALTH SYNC|^INTEGRAZIONI$/.test(t))&&!!D.getElementById('exSet')&&D.querySelectorAll('#exSet .exr').length>=3,tit.join('|'));
  T('salvataggio conserva l\'esito',/hk:\s*ST\.hk\s*\|\|\s*null/.test(src));
  console.log('feat150  ok='+ok+' fail='+fail);process.exit(fail?1:0);
 });
