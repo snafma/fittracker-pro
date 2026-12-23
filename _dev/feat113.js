@@ -12,8 +12,8 @@ T('mappa dei muscoli in fondo',k.indexOf(D.getElementById('muscleMap'))>k.length
 T('niente titolo doppio',!k.some(c=>c.classList.contains('r')&&/^ALLENAMENTO/.test(c.textContent.trim())));
 w.ST.tab='profile';w.ST.pfView=null;w.render();const ps=()=>[...D.querySelectorAll('.ps-x button')];
 T('Profilo: pillole',ps().length===4&&ps()[0].classList.contains('on')&&/Account/.test(ps()[0].textContent));
-T('Account visibile con la riga Novità (S168), privacy nascosta',D.getElementById('pf-account').style.display!=='none'&&D.getElementById('pf-privacy').style.display==='none'&&D.getElementById('pf-news').style.display!=='none'&&D.querySelector('.qnav').style.display==='none');
-ps().find(b=>/Novità/.test(b.textContent)).click();T('S168: pillola Novità apre il popup',!!D.querySelector('#hkPop.tall .rl.now'));w.__hkPop(true);
+T('Account visibile, privacy e novità nascoste',D.getElementById('pf-account').style.display!=='none'&&D.getElementById('pf-privacy').style.display==='none'&&D.getElementById('pf-news').style.display==='none'&&D.querySelector('.qnav').style.display==='none');
+ps().find(b=>/Novità/.test(b.textContent)).click();T('Novità: solo l\'elenco delle versioni',D.getElementById('pf-news').style.display!=='none'&&D.getElementById('pf-account').style.display==='none'&&!D.getElementById('hkPop'));
 w.ST.tab='home';w.render();const h=D.querySelector('.hm-hi');T('Home: saluto al posto del peso ripetuto',!!h&&/(BUONGIORNO|CIAO|BUONASERA)/.test(h.textContent)&&!/mancanti/.test(D.querySelector('.content .wrap').firstElementChild.textContent));
 w.ST.tab='body';w.ST.bodyView='wo';w.ST.wLog=[];w.render();T('Allenamenti senza dati: un solo messaggio',/Nessun dato/.test(app().textContent)&&!ks().some(c=>/STATISTICHE AVANZATE/.test(c.textContent.slice(0,80))));
 const s=w.getTourSteps();T('tour nuovo: 7 passi sulla nuova app',s.length===7&&/Home, Allenati, Dieta, Progressi e Altro/.test(s[0].body)&&/Giornata no/.test(s[1].body));
