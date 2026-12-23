@@ -9,6 +9,7 @@ T('lettura dei dati del Comando rapido (virgole e punti italiani)',x&&x.d===d&&x
 T('dati non validi ignorati',w.__hkParse('ciao')===null);
 T('S153: peso di un altro giorno ignorato',w.__hkParse(`d=${d};w=85,6;wd=2020-01-01;s=10`).w===null&&w.__hkParse(`d=${d};w=85,6;wd=${d}`).w===85.6);
 T('S153: più controlli al rientro',/12e3|12000/.test(src)&&/25e3|25000/.test(src));
+const det=()=>{const e=D.createElement('div');e.innerHTML=w.__hkHomeHTML();return e;};
 // S158: giorni passati
 {const dd=n=>{const q=new Date(d+'T12:00:00');q.setDate(q.getDate()-n);return q.toISOString().slice(0,10);};
 const h0=JSON.stringify([w.ST.h,w.ST.life,w.ST.hk]);w.ST.life={};w.ST.life[dd(1)]={steps:3000,sleep:7};w.ST.hk={on:true,d:dd(1),s:3000};w.ST.h=[];
@@ -24,8 +25,8 @@ w.ST.life[dd(1)]={steps:9000};w.ST.hk={on:true,tag:{[dd(1)]:{}}};w.__hkApply(w._
 w.ST.life[dd(1)]={};w.__hkApply(w.__hkParse(r('14000')));const a1=w.ST.life[dd(1)].steps;w.__hkApply(w.__hkParse(r('15000')));T('S159: vuoto → importo; importato e non toccato → aggiorno',a1===14000&&w.ST.life[dd(1)].steps===15000);
 T('S158: numeri dei passi',['8540','8.540','8,540','8540,377','8540.377','12.345,6','12,345.6'].map(v=>w.__hkParse(`d=${d};s=${v}`).s).join()==='8540,8540,8540,8540,8540,12346,12346');
 w.ST.life[dd(1)]={steps:1511};w.ST.hk={on:true,d:d,s:5,imp:{},tag:{[dd(1)]:{}}};w.AU.user='u1';{const x=w.__hkParse(r('12300'));w.__hkApply(x);w.ST.hk=Object.assign(w.ST.hk,{d:x.d,at:Date.now(),s:x.s,y:12300,ym:1511});
-w.__hkOpen=true;w.ST.tab='home';w.render();const u=D.querySelector('#hkHome .hkf-u');T('S160: «resta il tuo» con «Usa Salute»',w.ST.life[dd(1)].steps===1511&&!!u&&/resta il tuo/.test(D.getElementById('hkHome').textContent));
-w.__hkUseY();T('S160: «Usa Salute» sostituisce il valore di ieri',w.ST.life[dd(1)].steps===12300&&!D.querySelector('#hkHome .hkf-u'));}
+w.ST.tab='home';w.render();const u=det().querySelector('.hkf-u');T('S160: «resta il tuo» con «Usa Salute»',w.ST.life[dd(1)].steps===1511&&!!u&&/resta il tuo/.test(det().textContent));
+w.__hkUseY();T('S160: «Usa Salute» sostituisce il valore di ieri',w.ST.life[dd(1)].steps===12300&&!det().querySelector('.hkf-u'));}
 T('S160: data senza orario scartata e segnalata',(q=>q.bad===true&&!q.gs[dd(1)])(w.__hkParse(`d=${d}T07:00:00+01:00;s=16;gs=${dd(1)}=16`)));
 T('S158: giorni non ISO segnalati',w.__hkParse(`d=${d};gs=22 dic 2026=8540`).bad===true&&w.__hkParse(`d=${d};s=1`).bad===false);
 [w.ST.h,w.ST.life,w.ST.hk]=JSON.parse(h0).map(v=>v||undefined);w.ST.life=w.ST.life||{};}
@@ -36,7 +37,8 @@ const cloud={hkInbox:`d=${d}T07:30:00+01:00;w=85,6;s=8540;z=7,5`};w.DB={g:async(
 w.ST.hk={on:true};w.ST.h=(w.ST.h||[]).filter(h=>h.d!==d);
 w.__hkCheck().then(async()=>{
  T('peso, passi e sonno importati',w.ST.h.some(h=>h.d===d&&h.w===85.6)&&w.ST.life[d].steps===8540&&w.ST.life[d].sleep===7.5);
- w.__hkOpen=false;w.ST.tab='home';w.render();{const g=D.getElementById('hkHome'),op=()=>g.querySelectorAll('.hkx-t').length;const a=op(),tx=g.textContent;w.__hkToggle();const b=op();w.__hkToggle();T('S167: Home: una riga con data e ora, dettaglio al tocco e chiude al ritocco',a===0&&/SINCRONIZZATO/.test(tx)&&/Oggi, \d\d:\d\d/.test(tx)&&/Sincronizza/.test(tx)&&b===3&&op()===0);}w.__hkOpen=true;w.render();const h=D.getElementById('hkHome');
+ w.ST.tab='home';w.render();{const g=D.getElementById('hkHome'),tx=g.textContent;const a=g.querySelectorAll('.hkx-t').length;g.querySelector('.hkx-r').click();const q=D.getElementById('hkPop');T('S168: Home: una riga con data e ora, dettaglio in un popup',a===0&&/SINCRONIZZATO/.test(tx)&&/Oggi, \d\d:\d\d/.test(tx)&&!!q&&q.querySelectorAll('.hkx-t').length===3&&/Sincronizza ora/.test(q.textContent)&&/Impostazioni di Salute/.test(q.textContent));}
+ const h=(()=>{const e=D.createElement('div');e.innerHTML=D.getElementById('hkHome').innerHTML+D.getElementById('hkPop').innerHTML;w.__hkPop(true);return e;})();
  T('Home: esito «importati oggi» con i valori',!!h&&/Sincronizzato oggi alle/.test(h.innerHTML)&&/Peso85,6kg/.test(h.textContent)&&/Passi8\.?540/.test(h.textContent)&&h.querySelectorAll('.hkx-t').length===3&&/Sincronizza/.test(h.querySelector('.hkc-b').textContent));
  const tags=[...D.querySelectorAll('#home-kpi .hk-src')].map(b=>b.closest('.hk-t').getAttribute('onclick'));
  T('Home: etichetta SALUTE su peso, passi e sonno importati',tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
@@ -51,13 +53,13 @@ w.__hkCheck().then(async()=>{
  T('S161: registro per giorno',w.ST.hk.tag[y1].s===1898&&w.ST.hk.tag[d].s===29);
  const old=cloud.hkInbox;cloud.hkInbox=mk('07:10',5);await w.__hkCheck();T('S161: un invio più vecchio non sovrascrive',w.ST.life[d].steps===29);
  cloud.hkInbox=undefined;w.ST.hkInbox=mk('07:30',40);await w.__hkCheck();T('S161: invio arrivato con il login',w.ST.life[d].steps===40);
- w.ST.hk.wait=Date.now();await w.__hkCheck(true);T('S161: nessun invio nuovo → lo dice',w.ST.hk.err==='none'&&(w.ST.tab='home',w.render(),/Nessun dato nuovo/.test(D.querySelector('#hkHome .hkx-m').textContent)&&/Apri Comandi/.test(D.querySelector('#hkHome .hkx-m').textContent))&&!w.__hkBusy());
+ w.ST.hk.wait=Date.now();await w.__hkCheck(true);T('S161: nessun invio nuovo → lo dice',w.ST.hk.err==='none'&&(w.ST.tab='home',w.render(),/Nessun dato nuovo/.test(det().querySelector('.hkx-m').textContent)&&/Apri Comandi/.test(det().querySelector('.hkx-m').textContent))&&!w.__hkBusy());
  cloud.hkInbox=`d=${d}T07:31:00+01:00;w=85,6;s=8540;z=7,5`;await w.__hkCheck();}
  {const K=w.ST.hk;w.ST.hk={on:false};w.__hkPop();w.__hkOn(true);const q=()=>D.getElementById('hkPop').textContent;
  T('S166: attivare non avvia il comando e spiega il primo passo',!w.ST.hk.wait&&w.ST.hk.on&&/Pronto/.test(q())&&/Prima sincronizzazione/.test(q())&&/Consenti sempre/.test(q())&&/Sincronizza ora/.test(q())&&!/Nessun dato nuovo/.test(q()));
  w.ST.hk.wait=Date.now()-9e4;T('S166: la prima volta dopo 90 s è ancora in corso',w.__hkBusy());w.ST.hk.fresh=false;T('S166: le volte dopo no',!w.__hkBusy());
- w.ST.hk.fresh=true;w.ST.hk.wait=0;w.ST.hk.err='none';w.ST.tab='home';w.render();T('S166: primo invio mancato: cosa controllare',/Ancora nessun dato/.test(D.getElementById('hkHome').textContent)&&/Consenti sempre/.test(D.getElementById('hkHome').textContent));
- cloud.hkInbox=`d=${d}T07:40:00+01:00;w=85,6;s=8540;z=7,5`;await w.__hkCheck();T('S166: arrivati i dati, stato normale',w.ST.hk.fresh===false&&!w.ST.hk.err&&!D.querySelector('#hkHome .hkx-m'));w.__hkPop(true);w.ST.hk=Object.assign(K,w.ST.hk);}
+ w.ST.hk.fresh=true;w.ST.hk.wait=0;w.ST.hk.err='none';w.ST.tab='home';w.render();T('S166: primo invio mancato: cosa controllare',/Ancora nessun dato/.test(D.getElementById('hkHome').textContent)&&/Consenti sempre/.test(det().textContent));
+ cloud.hkInbox=`d=${d}T07:40:00+01:00;w=85,6;s=8540;z=7,5`;await w.__hkCheck();T('S166: arrivati i dati, stato normale',w.ST.hk.fresh===false&&!w.ST.hk.err&&!det().querySelector('.hkx-m'));w.__hkPop(true);w.ST.hk=Object.assign(K,w.ST.hk);}
  T('S161: prima del primo salvataggio si legge l\'invio',/hkRead/.test(src)||/Promise\.race\(\[__hkCheck\(\)/.test(src));
  const n=w.ST.h.length;await w.__hkCheck();T('stesso invio non reimportato due volte',w.ST.h.length===n);
  w.ST.tab='set';w.ST.setView='program';w.render();T('non compare nelle altre sezioni di Configurazione',!D.getElementById('hkSet'));

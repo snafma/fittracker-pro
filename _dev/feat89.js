@@ -10,13 +10,13 @@ T('tour IT/EN menziona avvio (tour attuale presente, S131)',/getTourSteps/.test(
 const boot=require('./harness_lib');const w=boot(file);w.saveU=()=>Promise.resolve(true);const app=()=>w.document.getElementById('app');
 w.ST.tab='profile';w.render();
 const nc=app().querySelector('#pf-news');const CV=+src.match(/build-SESSION(\d+)-BOOT/)[1],VC=new RegExp('Versione '+CV),VP=new RegExp('Versione '+w.__FT_RELEASES.find(r=>r[0]<CV)[0]);
-T('Profilo: sezione Novità e versioni',!!nc&&/Novità e versioni/.test(nc.textContent)&&VC.test(nc.textContent)&&/ATTUALE/.test(nc.textContent));
+T('Profilo: sezione Novità e versioni',!!nc&&/Novità e versioni/.test(nc.textContent)&&VC.test(nc.textContent));
 T('carica solo l\'ultima versione',!!nc&&!VP.test(nc.textContent));
 T('scorciatoia Novità nel Profilo',app().querySelectorAll('.qnav .qtile').length===6&&/Novità/.test(app().querySelector('.qnav').textContent));
 T('Novità prima di Elimina account',!!nc&&!!(nc.compareDocumentPosition(app().querySelector('#pf-danger'))&4));
-w.__relMore(nc.querySelector('button'));
-T('versioni precedenti a richiesta',VP.test(nc.textContent)&&/Versione 75/.test(nc.textContent)&&/Nascondi/.test(nc.querySelector('button').textContent));
-w.__relMore(nc.querySelector('button'));T('si richiudono',!VP.test(nc.textContent));
+nc.querySelector('button').click();let rp=w.document.getElementById('hkPop');
+T('S168: Novità e versioni in un popup: attuale in evidenza e precedenti a punti',!!rp&&rp.className==='tall'&&VC.test(rp.querySelector('.rl.now').textContent)&&/ATTUALE/.test(rp.textContent)&&VP.test(rp.textContent)&&/Versione 75/.test(rp.textContent)&&rp.querySelectorAll('.rl li').length>100);
+w.__hkPop(true);T('S168: si chiude',!w.document.getElementById('hkPop'));
 T('storico IT/EN',w.__FT_RELEASES.every(r=>r[1]&&r[2]));
 // login
 const A=w.AU,u=A.user;A.user=null;A.loggingIn=false;A.tab='login';w.__authSettled=true;w.render();
