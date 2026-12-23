@@ -24,7 +24,7 @@ w.ST.life[dd(1)]={steps:9000};w.ST.hk={on:true,tag:{[dd(1)]:{}}};w.__hkApply(w._
 w.ST.life[dd(1)]={};w.__hkApply(w.__hkParse(r('14000')));const a1=w.ST.life[dd(1)].steps;w.__hkApply(w.__hkParse(r('15000')));T('S159: vuoto → importo; importato e non toccato → aggiorno',a1===14000&&w.ST.life[dd(1)].steps===15000);
 T('S158: numeri dei passi',['8540','8.540','8,540','8540,377','8540.377','12.345,6','12,345.6'].map(v=>w.__hkParse(`d=${d};s=${v}`).s).join()==='8540,8540,8540,8540,8540,12346,12346');
 w.ST.life[dd(1)]={steps:1511};w.ST.hk={on:true,d:d,s:5,imp:{},tag:{[dd(1)]:{}}};w.AU.user='u1';{const x=w.__hkParse(r('12300'));w.__hkApply(x);w.ST.hk=Object.assign(w.ST.hk,{d:x.d,at:Date.now(),s:x.s,y:12300,ym:1511});
-w.ST.tab='home';w.render();const u=D.querySelector('#hkHome .hkf-u');T('S160: «resta il tuo» con «Usa Salute»',w.ST.life[dd(1)].steps===1511&&!!u&&/resta il tuo/.test(D.getElementById('hkHome').textContent));
+w.__hkOpen=true;w.ST.tab='home';w.render();const u=D.querySelector('#hkHome .hkf-u');T('S160: «resta il tuo» con «Usa Salute»',w.ST.life[dd(1)].steps===1511&&!!u&&/resta il tuo/.test(D.getElementById('hkHome').textContent));
 w.__hkUseY();T('S160: «Usa Salute» sostituisce il valore di ieri',w.ST.life[dd(1)].steps===12300&&!D.querySelector('#hkHome .hkf-u'));}
 T('S160: data senza orario scartata e segnalata',(q=>q.bad===true&&!q.gs[dd(1)])(w.__hkParse(`d=${d}T07:00:00+01:00;s=16;gs=${dd(1)}=16`)));
 T('S158: giorni non ISO segnalati',w.__hkParse(`d=${d};gs=22 dic 2026=8540`).bad===true&&w.__hkParse(`d=${d};s=1`).bad===false);
@@ -36,7 +36,7 @@ const cloud={hkInbox:`d=${d}T07:30:00+01:00;w=85,6;s=8540;z=7,5`};w.DB={g:async(
 w.ST.hk={on:true};w.ST.h=(w.ST.h||[]).filter(h=>h.d!==d);
 w.__hkCheck().then(async()=>{
  T('peso, passi e sonno importati',w.ST.h.some(h=>h.d===d&&h.w===85.6)&&w.ST.life[d].steps===8540&&w.ST.life[d].sleep===7.5);
- w.ST.tab='home';w.render();const h=D.getElementById('hkHome');
+ w.__hkOpen=false;w.ST.tab='home';w.render();{const g=D.getElementById('hkHome'),op=()=>g.querySelectorAll('.hkx-t').length;const a=op(),tx=g.textContent;w.__hkToggle();const b=op();w.__hkToggle();T('S167: Home: una riga con data e ora, dettaglio al tocco e chiude al ritocco',a===0&&/SINCRONIZZATO/.test(tx)&&/Oggi, \d\d:\d\d/.test(tx)&&/Sincronizza/.test(tx)&&b===3&&op()===0);}w.__hkOpen=true;w.render();const h=D.getElementById('hkHome');
  T('Home: esito «importati oggi» con i valori',!!h&&/Sincronizzato oggi alle/.test(h.innerHTML)&&/Peso85,6kg/.test(h.textContent)&&/Passi8\.?540/.test(h.textContent)&&h.querySelectorAll('.hkx-t').length===3&&/Sincronizza/.test(h.querySelector('.hkc-b').textContent));
  const tags=[...D.querySelectorAll('#home-kpi .hk-src')].map(b=>b.closest('.hk-t').getAttribute('onclick'));
  T('Home: etichetta SALUTE su peso, passi e sonno importati',tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
