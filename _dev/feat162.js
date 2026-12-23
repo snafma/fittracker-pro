@@ -7,7 +7,7 @@ w.AU.user='u1';w.AU.loadingData=true;app.innerHTML='';w.renderAuth(app);T('dati 
 w.AU.user=null;w.AU.loadingData=false;w.__authSettled=true;w.renderAuth(app);T('oltre 15 s: attesa con Riprova / Accedi di nuovo',!!D.getElementById('authSlow')&&/Accedi di nuovo/.test(app.textContent));
 w.__authForce();T('«Accedi di nuovo»: login',!D.getElementById('authSlow')&&!app.querySelector('.s86-splash'));
 w.localStorage.removeItem(KEY);w.renderAuth(app);T('nessuna sessione: login',!app.querySelector('.s86-splash'));
-(async()=>{const d=w.currentDateStr;w.AU.user='u1';w.saveU=()=>Promise.resolve(true);w.ST.hk={on:true,at:1,raw:'d='+d+'T07:00:00+01:00;s=1',wait:Date.now()};w.DB={g:()=>new Promise(()=>{}),s:async()=>({ok:true})};
+(async()=>{w.setTimeout=setTimeout;w.setInterval=setInterval;w.clearInterval=clearInterval;const d=w.currentDateStr;w.AU.user='u1';w.saveU=()=>Promise.resolve(true);w.ST.hk={on:true,at:1,raw:'d='+d+'T07:00:00+01:00;s=1',wait:Date.now()};w.DB={g:()=>new Promise(()=>{}),s:async()=>({ok:true})};
  const t=Date.now();await w.__hkCheck(true);T('cloud che non risponde: si ferma e lo dice',Date.now()-t<9500&&!w.__hkBusy()&&/cloud/.test(w.ST.hk.err));
  let v='d='+d+'T07:00:00+01:00;s=1';w.DB.g=async()=>({hkInbox:v});w.ST.hk.wait=Date.now();w.__hkWatch();setTimeout(()=>{v='d='+d+'T07:20:00+01:00;s=29';},1000);
  await new Promise(r=>setTimeout(r,7000));T('l\'invio che arriva dopo viene preso da solo',w.ST.hk.s===29&&!w.__hkBusy());
