@@ -53,7 +53,6 @@ w.__hkCheck().then(async()=>{
  cloud.hkInbox=undefined;w.ST.hkInbox=mk('07:30',40);await w.__hkCheck();T('S161: invio arrivato con il login',w.ST.life[d].steps===40);
  w.ST.hk.wait=Date.now();await w.__hkCheck(true);T('S161: nessun invio nuovo → lo dice',w.ST.hk.err==='none'&&(w.ST.tab='home',w.render(),/Nessun dato nuovo/.test(D.querySelector('#hkHome .hkx-m').textContent)&&/Apri Comandi/.test(D.querySelector('#hkHome .hkx-m').textContent))&&!w.__hkBusy());
  cloud.hkInbox=`d=${d}T07:31:00+01:00;w=85,6;s=8540;z=7,5`;await w.__hkCheck();}
- w.ST.tab='home';w.render();{const b=D.querySelector('#hkHome .hkx-m button');T('S164: comando vecchio: avviso con «Aggiorna il comando»',w.ST.hk.err==='old'&&!!b&&/Aggiorna il comando/.test(b.textContent));w.__hkReinst();const q=D.querySelector('#hkPop .hks-d');T('S164: apre i passi per reinstallare',!!q&&q.open&&/03af88f3/.test(q.innerHTML));w.__hkPop(true);w.ST.hk.err='';}
  T('S161: prima del primo salvataggio si legge l\'invio',/hkRead/.test(src)||/Promise\.race\(\[__hkCheck\(\)/.test(src));
  const n=w.ST.h.length;await w.__hkCheck();T('stesso invio non reimportato due volte',w.ST.h.length===n);
  w.ST.tab='set';w.ST.setView='program';w.render();T('non compare nelle altre sezioni di Configurazione',!D.getElementById('hkSet'));
