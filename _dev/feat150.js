@@ -41,7 +41,7 @@ w.__hkCheck().then(async()=>{
  const h=(()=>{const e=D.createElement('div');e.innerHTML=D.getElementById('hkHome').innerHTML+D.getElementById('hkPop').innerHTML;w.__hkPop(true);return e;})();
  T('Home: esito «importati oggi» con i valori',!!h&&/Sincronizzato oggi alle/.test(h.innerHTML)&&/Peso85,6kg/.test(h.textContent)&&/Passi8\.?540/.test(h.textContent)&&h.querySelectorAll('.hkx-t').length===3&&/Sincronizza/.test(h.querySelector('.hkc-b').textContent));
  const tags=[...D.querySelectorAll('#home-kpi .hk-src')].map(b=>b.closest('.hk-t').getAttribute('onclick'));
- T('Home: cuore di Salute su peso, passi e sonno importati',[...D.querySelectorAll('#home-kpi .hk-src')].every(b=>b.querySelector('svg')&&!b.textContent.trim()&&/Salute/.test(b.getAttribute('aria-label')))&&tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
+ T('Home: cuore di Salute su peso, passi e sonno importati',[...D.querySelectorAll('#home-kpi .hk-src')].every(b=>b.textContent==='♥'&&/Salute/.test(b.getAttribute('aria-label')))&&tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
  w.ST.life[d].steps=9000;w.render();T('cambiato a mano: etichetta tolta solo lì',D.querySelectorAll('#home-kpi .hk-src').length===2);w.ST.life[d].steps=8540;
  w.ST.hk.d='2020-01-01';w.render();const h2=D.getElementById('hkHome');
  T('S157: Home: ultima sincronizzazione di un altro giorno, con pulsante Sincronizza',!!h2&&/Sincronizzato/.test(h2.innerHTML)&&/Sincronizza/.test(h2.querySelector('.hkc-b').textContent));
