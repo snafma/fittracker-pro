@@ -20,10 +20,10 @@ T('S159: solo il giorno prima',!w.ST.life[dd(20)]&&!w.ST.life[dd(2)]);
 T('S158: peso passato solo nei giorni vuoti',w.ST.h.find(h=>h.d===dd(1)).w===85.4&&!w.ST.h.some(h=>h.d===d));
 w.ST.life[dd(1)].steps=13000;w.__hkApply(w.__hkParse(r('12300,4')));T('S158: correzione a mano conservata se Salute non cambia',w.ST.life[dd(1)].steps===13000);
 w.__hkApply(w.__hkParse(r('14000')));T('S159: corretto a mano resta anche se Salute cambia',w.ST.life[dd(1)].steps===13000);
-w.ST.life[dd(1)]={steps:9000};w.ST.hk={on:true};w.__hkApply(w.__hkParse(r('14000')));T('S159: messo a mano e mai importato: resta',w.ST.life[dd(1)].steps===9000);
+w.ST.life[dd(1)]={steps:9000};w.ST.hk={on:true,tag:{[dd(1)]:{}}};w.__hkApply(w.__hkParse(r('14000')));T('S159: messo a mano e mai importato: resta',w.ST.life[dd(1)].steps===9000);
 w.ST.life[dd(1)]={};w.__hkApply(w.__hkParse(r('14000')));const a1=w.ST.life[dd(1)].steps;w.__hkApply(w.__hkParse(r('15000')));T('S159: vuoto → importo; importato e non toccato → aggiorno',a1===14000&&w.ST.life[dd(1)].steps===15000);
 T('S158: numeri dei passi',['8540','8.540','8,540','8540,377','8540.377','12.345,6','12,345.6'].map(v=>w.__hkParse(`d=${d};s=${v}`).s).join()==='8540,8540,8540,8540,8540,12346,12346');
-w.ST.life[dd(1)]={steps:1511};w.ST.hk={on:true,d:d,s:5,imp:{}};w.AU.user='u1';{const x=w.__hkParse(r('12300'));w.__hkApply(x);w.ST.hk=Object.assign(w.ST.hk,{d:x.d,at:Date.now(),s:x.s,y:12300,ym:1511});
+w.ST.life[dd(1)]={steps:1511};w.ST.hk={on:true,d:d,s:5,imp:{},tag:{[dd(1)]:{}}};w.AU.user='u1';{const x=w.__hkParse(r('12300'));w.__hkApply(x);w.ST.hk=Object.assign(w.ST.hk,{d:x.d,at:Date.now(),s:x.s,y:12300,ym:1511});
 w.ST.tab='home';w.render();const u=D.querySelector('#hkHome .hkf-u');T('S160: «resta il tuo» con «Usa Salute»',w.ST.life[dd(1)].steps===1511&&!!u&&/resta il tuo/.test(D.getElementById('hkHome').textContent));
 w.__hkUseY();T('S160: «Usa Salute» sostituisce il valore di ieri',w.ST.life[dd(1)].steps===12300&&!D.querySelector('#hkHome .hkf-u'));}
 T('S160: data senza orario scartata e segnalata',(q=>q.bad===true&&!q.gs[dd(1)])(w.__hkParse(`d=${d}T07:00:00+01:00;s=16;gs=${dd(1)}=16`)));
@@ -42,6 +42,17 @@ w.__hkCheck().then(async()=>{
  w.ST.life[d].steps=9000;w.render();T('cambiato a mano: etichetta tolta solo lì',D.querySelectorAll('#home-kpi .hk-src').length===2);w.ST.life[d].steps=8540;
  w.ST.hk.d='2020-01-01';w.render();const h2=D.getElementById('hkHome');
  T('S157: Home: ultima sincronizzazione di un altro giorno, con pulsante Sincronizza',!!h2&&/Sincronizzato/.test(h2.textContent)&&/Sincronizza/.test(h2.querySelector('.hkc-b').textContent));
+ { // S161
+ const mk=(h,x)=>`d=${d}T${h}:00+01:00;w=;s=${x};z=`;const y1=(q=>{q.setDate(q.getDate()-1);return q.toISOString().slice(0,10);})(new Date(d+'T12:00:00'));
+ w.ST.hk={on:true,raw:mk('07:04',16),d,s:16,at:1};w.ST.life[y1]={steps:1511};cloud.hkInbox=mk('07:25',29)+`;gs=${y1}T00:00:00+01:00=1898`;w.ST.hkInbox=null;
+ w.ST.hk.imp={[y1]:1511};await w.__hkCheck();
+ T('S161: importato a metà giornata → completato',w.ST.life[y1].steps===1898&&w.ST.life[d].steps===29);
+ T('S161: registro per giorno',w.ST.hk.tag[y1].s===1898&&w.ST.hk.tag[d].s===29);
+ const old=cloud.hkInbox;cloud.hkInbox=mk('07:10',5);await w.__hkCheck();T('S161: un invio più vecchio non sovrascrive',w.ST.life[d].steps===29);
+ cloud.hkInbox=undefined;w.ST.hkInbox=mk('07:30',40);await w.__hkCheck();T('S161: invio arrivato con il login',w.ST.life[d].steps===40);
+ w.ST.hk.wait=Date.now();await w.__hkCheck(true);T('S161: nessun invio nuovo → lo dice',/non ha inviato/.test(w.ST.hk.err)&&!w.__hkBusy());
+ cloud.hkInbox=`d=${d}T07:31:00+01:00;w=85,6;s=8540;z=7,5`;await w.__hkCheck();}
+ T('S161: prima del primo salvataggio si legge l\'invio',/hkRead/.test(src)||/Promise\.race\(\[__hkCheck\(\)/.test(src));
  const n=w.ST.h.length;await w.__hkCheck();T('stesso invio non reimportato due volte',w.ST.h.length===n);
  w.ST.tab='set';w.ST.setView='program';w.render();T('non compare nelle altre sezioni di Configurazione',!D.getElementById('hkSet'));
  w.ST.setView='integr';w.render();T('Integrazioni: riga «Salute automatica» da toccare',!!D.getElementById('hkSet')&&/Salute automatica/.test(D.getElementById('hkSet').textContent));
