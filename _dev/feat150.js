@@ -9,6 +9,20 @@ T('lettura dei dati del Comando rapido (virgole e punti italiani)',x&&x.d===d&&x
 T('dati non validi ignorati',w.__hkParse('ciao')===null);
 T('S153: peso di un altro giorno ignorato',w.__hkParse(`d=${d};w=85,6;wd=2020-01-01;s=10`).w===null&&w.__hkParse(`d=${d};w=85,6;wd=${d}`).w===85.6);
 T('S153: più controlli al rientro',/12e3|12000/.test(src)&&/25e3|25000/.test(src));
+// S158: giorni passati
+{const dd=n=>{const q=new Date(d+'T12:00:00');q.setDate(q.getDate()-n);return q.toISOString().slice(0,10);};
+const h0=JSON.stringify([w.ST.h,w.ST.life,w.ST.hk]);w.ST.life={};w.ST.life[dd(1)]={steps:3000,sleep:7};w.ST.hk={on:true};w.ST.h=[{d:dd(2),w:90}];
+const r=(y)=>`d=${d}T07:30:00+01:00;w=;s=1.200;z=;gs=${dd(20)}T00:00:00+01:00=999|${dd(2)}T00:00:00+01:00=8.540|${dd(1)}T00:00:00+01:00=${y}|${d}T00:00:00+01:00=1200;gw=${dd(2)}T08:00:00+01:00=85,1|${dd(1)}T08:00:00+01:00=85,4`;
+const b0=w.__burnToday?w.__burnToday(dd(1)):null;
+w.__hkApply(w.__hkParse(r('12300,4')));
+T('S158: passi di ieri e l\'altro ieri sulla loro data, oggi giusto',w.ST.life[dd(1)].steps===12300&&w.ST.life[dd(2)].steps===8540&&w.ST.life[d].steps===1200&&w.ST.life[dd(1)].sleep===7);
+T('S158: oltre 7 giorni ignorato',!w.ST.life[dd(20)]);
+T('S158: peso passato solo nei giorni vuoti',w.ST.h.find(h=>h.d===dd(2)).w===90&&w.ST.h.find(h=>h.d===dd(1)).w===85.4&&!w.ST.h.some(h=>h.d===d));
+w.ST.life[dd(1)].steps=13000;w.__hkApply(w.__hkParse(r('12300,4')));T('S158: correzione a mano conservata se Salute non cambia',w.ST.life[dd(1)].steps===13000);
+w.__hkApply(w.__hkParse(r('14000')));T('S158: se Salute cambia, si aggiorna',w.ST.life[dd(1)].steps===14000);
+T('S158: numeri dei passi',['8540','8.540','8,540','8540,377','8540.377','12.345,6','12,345.6'].map(v=>w.__hkParse(`d=${d};s=${v}`).s).join()==='8540,8540,8540,8540,8540,12346,12346');
+T('S158: giorni non ISO segnalati',w.__hkParse(`d=${d};gs=22 dic 2026=8540`).bad===true&&w.__hkParse(`d=${d};s=1`).bad===false);
+[w.ST.h,w.ST.life,w.ST.hk]=JSON.parse(h0).map(v=>v||undefined);w.ST.life=w.ST.life||{};}
 // import dal cloud
 w.AU.user=w.AU.user||'u1';
 const cloud={hkInbox:`d=${d}T07:30:00+01:00;w=85,6;s=8540;z=7,5`};w.DB={g:async()=>cloud,s:async()=>({ok:true})};
