@@ -1,0 +1,30 @@
+// S170: unità dei cibi, doppioni, nuovi cibi/esercizi, popup in Home
+const fs=require('fs');const file=process.argv[2]||'Index-SORGENTE.html';let ok=0,fail=0;const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
+const w=require('./harness_lib')(file);w.saveBg=()=>{};w.save=()=>Promise.resolve();w.saveU=()=>Promise.resolve(true);const D=w.document;w.ST.aWo=null;w.__autoRestoreDone=true;w.ST.p.tipsOn=false;
+const F=w.FOOD_DB,EX=w.eval('EX'),por=id=>{const f=w.foodById(id);return Math.round(f.kcal*w.foodUsesPortion(f).mult);};
+T('calorie a pezzo giuste',por('big_mac')===510&&por('magnum')===270&&por('birra_piccola')===85&&por('gin_tonic')===175&&por('snickers')===250,[por('big_mac'),por('magnum'),por('birra_piccola'),por('gin_tonic')].join());
+T('piatti a 100 g con porzione vera',por('pasta_carbonara')===525&&por('pizza_margherita')===810&&por('barretta_cereali')===105);
+T('nessun cibo oltre 1100 kcal a porzione',F.every(f=>por(f.id)<=1100),F.filter(f=>por(f.id)>1100).map(f=>f.id+' '+por(f.id)).join());
+const dup=(l)=>{const s={};l.forEach(x=>s[x]=(s[x]||0)+1);return Object.keys(s).filter(k=>s[k]>1);};
+T('id unici, unità e alias validi',!dup(F.map(f=>f.id)).length&&Object.keys(w.FOOD_UNIT).every(i=>F.some(f=>f.id===i))&&Object.values(w.FOOD_ALIAS).every(i=>F.some(f=>f.id===i)));
+T('nomi dei cibi unici',!dup(F.map(f=>f.name.toLowerCase())).length&&F.length>=1200,F.length);
+T('i preferiti con id tolti funzionano',w.foodById('fiorentina').id==='bistecca_fiorentina'&&w.foodById('mandarini').id==='mandarino');
+const E=Object.keys(EX);T('esercizi: nuovi presenti, nomi unici',E.includes('bk_deadlift')&&E.length>=260&&!dup(E.map(i=>EX[i].name.toLowerCase())).length&&!dup(E.map(i=>(EX[i].nameEn||i).toLowerCase())).length,E.length);
+T('doppioni nascosti ma leggibili per lo storico',!E.includes('bi_hammer')&&EX.bi_hammer&&!!EX.bi_hammer.name);
+T('nuovi esercizi completi IT/EN',E.filter(i=>/^(bk_deadlift|sh_machine|lg_|mb_|co_ca)/.test(i)).every(i=>EX[i].steps&&EX[i].steps.length>1&&(!EX[i].stepsEn||EX[i].stepsEn.length===EX[i].steps.length)));
+T('riconosce lo stesso cibo scritto diverso',w.__foodTwin('Mandarini')&&w.__foodTwin('manzo filetto')&&!w.__foodTwin('Torta della zia Pina'));
+T('riconosce lo stesso esercizio',w.__exTwin('stacco da terra bilanciere').id==='bk_deadlift'&&w.__exTwin('Curl a martello').id==='bi_mar'&&!w.__exTwin('Mio esercizio strano'));
+(async()=>{let q=null;w.__askChoice=async o=>{q=o;return 'use';};
+ w.openCustomFoodSheet();const inp=D.getElementById('customFoodName');inp.value='mandarini';inp.dispatchEvent(new w.Event('input'));T('suggerimenti mentre scrivi',/Mandarino/.test((D.querySelector('.tw-b')||{}).textContent||''));
+ w.ST.sheetData.name='Mandarini';const n0=(w.ST.customFoods||[]).length;await w.confirmCustomFood();T('cibo doppio: propone quello che c\'è',!!q&&/Mandarino/.test(q.text)&&(w.ST.customFoods||[]).length===n0&&w.ST.sheetData.selectedFood.id==='mandarino');
+ q=null;w.openCustomFoodSheet();w.ST.shareFoodsToCommunity=false;w.ST.sheetData.name='Torta della zia Pina';await w.confirmCustomFood();T('cibo nuovo: si crea',!q&&w.ST.customFoods.length===n0+1);
+ w.ST.sheet='customExercise';w.ST.sheetData={name:'Curl a Martello',cat:'biceps',t:'isolation',sets:3,reps:'10',rest:60,slot:'X_1'};w.render();await w.confirmCustomExercise();T('esercizio doppio: usa quello che c\'è',!!q&&w.ST.exPrefs.X_1==='bi_mar'&&!Object.keys(w.ST.customExercises||{}).length);
+ w.ST.sheet=null;w.ST.sheetData=null;w.ST.tab='home';w.render();
+ for(const [m,re] of [['burn',/KCAL BRUCIATE.*Allenamento.*Sport outdoor.*Passi/],['week',/ULTIMI 7 GIORNI.*Oggi.*Ieri/],['eat',/MANGIATE OGGI.*Proteine.*Carboidrati.*Grassi/],['comp',/COMPOSIZIONE/]]){w.__hkPop(false,m);const o=D.getElementById('hkPop');T('popup '+m,!!o&&re.test(o.textContent.replace(/\s+/g,' '))&&!/NaN|undefined/.test(o.textContent)&&!!o.querySelector('.hks-on')||m==='comp'&&!!o);w.__hkPop(true);}
+ const t=[...D.querySelectorAll('#home-kpi .hk-t')].map(x=>x.getAttribute('onclick')).join();T('riquadri della Home aprono i popup',/'burn'/.test(t)&&/'eat'|'week'/.test(t));
+ T('grammi di un cibo a pezzo: pesano sul pezzo',w.foodPortion(w.foodById('big_mac'),w.foodUsesPortion(w.foodById('big_mac')).gramsLabel).kcal===510&&w.foodPortion(w.foodById('mandarino'),200).kcal===w.foodById('mandarino').kcal*2);
+ T('etichette: a porzione o ogni 100 g',/^510 kcal a porzione/.test(w.__foodKc(w.foodById('big_mac')))&&/100 g/.test(w.__foodKc(w.foodById('mandarino'))));
+ w.ST.sheet='customMeal';w.ST.sheetData={draft:[]};try{w.selectFood('big_mac')}catch(e){}T('pasto personalizzato: parte dalla porzione vera',w.ST.sheetData.selectedGrams===w.foodUsesPortion(w.foodById('big_mac')).gramsLabel,w.ST.sheetData.selectedGrams);
+ const E1=q=>w.estimateCalories(q);T('testo libero: parole comuni e quantità',E1('salmone').kcal>200&&E1('insalata').kcal===20&&E1('mezza pizza margherita').kcal===405&&E1('200 ml latte').kcal===96&&E1('2 uova').kcal===170&&E1('pasta carbonara').kcal===525&&E1('due fette di pane').kcal===266);
+ T('ricerca: il più comune per primo',w.foodSearch('uovo',3)[0].id==='uovo_intero'&&w.foodSearch('latte',3)[0].id==='latte_parz');
+ console.log('feat170  ok='+ok+' fail='+fail);process.exit(fail?1:0);})();

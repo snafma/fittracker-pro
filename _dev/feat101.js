@@ -36,5 +36,5 @@ w.ST.activities={[d]:[{kcal:200}]};w.ST.life=w.ST.life||{};w.ST.life[d]=Object.a
 const b=w.__burnToday();T('kcal oggi = allenamenti + sport + passi',b.wo===300&&b.sport===200&&b.steps>300&&b.tot===b.wo+b.sport+b.steps,JSON.stringify(b));
 w.render();const k=D.getElementById('home-kpi');
 T('Home: riquadro KCAL bruciate al posto di STREAK',!!k&&/BRUCIATE/.test(k.textContent)&&!/STREAK/.test(k.textContent)&&k.textContent.includes(String(b.tot)));
-const tile=[...k.querySelectorAll('.hk-t')].find(x=>/BRUCIATE/.test(x.textContent));T('tocco → Statistiche',/ST\.tab='stats'/.test(tile.getAttribute('onclick')||''));
+const tile=[...k.querySelectorAll('.hk-t')].find(x=>/BRUCIATE/.test(x.textContent));T('tocco → dettaglio in popup (S170)',/'burn'/.test(tile.getAttribute('onclick')||''));
 console.log('feat101  ok='+ok+' fail='+fail);process.exit(fail?1:0);
