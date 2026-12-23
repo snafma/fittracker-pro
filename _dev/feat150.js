@@ -23,6 +23,10 @@ w.__hkApply(w.__hkParse(r('14000')));T('S159: corretto a mano resta anche se Sal
 w.ST.life[dd(1)]={steps:9000};w.ST.hk={on:true};w.__hkApply(w.__hkParse(r('14000')));T('S159: messo a mano e mai importato: resta',w.ST.life[dd(1)].steps===9000);
 w.ST.life[dd(1)]={};w.__hkApply(w.__hkParse(r('14000')));const a1=w.ST.life[dd(1)].steps;w.__hkApply(w.__hkParse(r('15000')));T('S159: vuoto → importo; importato e non toccato → aggiorno',a1===14000&&w.ST.life[dd(1)].steps===15000);
 T('S158: numeri dei passi',['8540','8.540','8,540','8540,377','8540.377','12.345,6','12,345.6'].map(v=>w.__hkParse(`d=${d};s=${v}`).s).join()==='8540,8540,8540,8540,8540,12346,12346');
+w.ST.life[dd(1)]={steps:1511};w.ST.hk={on:true,d:d,s:5,imp:{}};w.AU.user='u1';{const x=w.__hkParse(r('12300'));w.__hkApply(x);w.ST.hk=Object.assign(w.ST.hk,{d:x.d,at:Date.now(),s:x.s,y:12300,ym:1511});
+w.ST.tab='home';w.render();const u=D.querySelector('#hkHome .hkf-u');T('S160: «resta il tuo» con «Usa Salute»',w.ST.life[dd(1)].steps===1511&&!!u&&/resta il tuo/.test(D.getElementById('hkHome').textContent));
+w.__hkUseY();T('S160: «Usa Salute» sostituisce il valore di ieri',w.ST.life[dd(1)].steps===12300&&!D.querySelector('#hkHome .hkf-u'));}
+T('S160: data senza orario scartata e segnalata',(q=>q.bad===true&&!q.gs[dd(1)])(w.__hkParse(`d=${d}T07:00:00+01:00;s=16;gs=${dd(1)}=16`)));
 T('S158: giorni non ISO segnalati',w.__hkParse(`d=${d};gs=22 dic 2026=8540`).bad===true&&w.__hkParse(`d=${d};s=1`).bad===false);
 [w.ST.h,w.ST.life,w.ST.hk]=JSON.parse(h0).map(v=>v||undefined);w.ST.life=w.ST.life||{};}
 // import dal cloud

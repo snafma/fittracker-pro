@@ -4,19 +4,24 @@
 // v2 (sessione 58): + caching → apertura istantanea e funzionamento offline
 //
 // Strategia cache:
-//  • Pagina (index.html): NETWORK-FIRST → gli aggiornamenti arrivano sempre
+//  • Pagina (index.html): NETWORK-FIRST (max 3 s, poi copia salvata) → gli aggiornamenti arrivano sempre
 //    appena pubblichi; la cache serve solo quando sei offline.
 //  • food_db.js, manifest, icona: STALE-WHILE-REVALIDATE → risposta immediata
 //    dalla cache, aggiornamento in background.
 //  • Google Fonts: CACHE-FIRST → i font non cambiano mai.
 
-const SW_VERSION = 'ft-sw-v2';
+const SW_VERSION = 'ft-sw-v3';
+// v3 (sessione 160): se la rete non consegna la pagina entro NAV_TIMEOUT si apre la copia salvata
+// (prima, con rete lenta o ferma, restava lo schermo nero). CACHE_NAME resta v2 per non perdere la copia.
+const NAV_TIMEOUT = 3000;
 const CACHE_NAME = 'ft-cache-v2';
 
 // ── INSTALL: skip waiting per attivare subito la nuova versione ──
 self.addEventListener('install', (e) => {
   console.log('[SW]', SW_VERSION, 'installato');
   self.skipWaiting();
+  // S160: salva subito i file grandi, così l'avvio non aspetta la rete (se uno non arriva, si riprova all'uso)
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => Promise.all(['./', 'food_db.js', 'body_svg.js', 'exercises_db.js', 'manifest.json', 'apple-touch-icon.png'].map((u) => c.add(u).catch(() => {})))));
 });
 
 // ── ACTIVATE: pulizia cache vecchie + claim immediato dei client ──
@@ -36,6 +41,18 @@ self.addEventListener('fetch', (e) => {
 
   const url = new URL(req.url);
 
+  // S160: librerie Firebase con versione nell'indirizzo (non cambiano mai): dalla copia salvata, così l'accesso non aspetta la rete
+  if (url.hostname === 'www.gstatic.com' && /^\/firebasejs\/\d+\.\d+\.\d+\//.test(url.pathname)) {
+    e.respondWith((async () => {
+      const cached = await caches.match(req).catch(() => null);
+      if (cached) return cached;
+      const fresh = await fetch(req);
+      if (fresh.ok) { const copy = fresh.clone(); e.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {})); }
+      return fresh;
+    })());
+    return;
+  }
+
   // Mai intercettare Firebase/Firestore/API AI: passano dirette
   if (url.hostname.includes('googleapis.com') && !url.hostname.startsWith('fonts')) return;
   if (url.hostname.includes('firebaseio.com') || url.hostname.includes('anthropic.com')) return;
@@ -45,14 +62,25 @@ self.addEventListener('fetch', (e) => {
 
   // 1) Navigazione (la pagina stessa): network-first, cache come fallback offline
   if (req.mode === 'navigate') {
-    e.respondWith((async () => {
-      try {
-        const fresh = await fetch(req);
+    const saved = () => caches.match(req, { ignoreSearch: true });
+    // scarica tutta la pagina e la salva; continua anche dopo aver aperto la copia, così la volta dopo è aggiornata
+    const net = (async () => {
+      const fresh = await fetch(req);
+      if (!fresh.ok) throw new Error('HTTP ' + fresh.status); // mai salvare una pagina di errore
+      const copy = fresh.clone();
+      await copy.arrayBuffer().then(async (body) => {
         const cache = await caches.open(CACHE_NAME);
-        cache.put(req, fresh.clone());
-        return fresh;
+        await cache.put(req, new Response(body, { headers: { 'Content-Type': fresh.headers.get('Content-Type') || 'text/html' } })).catch(() => {});
+      });
+      return fresh;
+    })();
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith((async () => {
+      const cached = await saved().catch(() => null);
+      try {
+        if (!cached) return await fetch(req); // primo avvio: nessuna copia, aspetto la rete
+        return await Promise.race([net, new Promise((ok) => setTimeout(() => ok(cached), NAV_TIMEOUT))]);
       } catch (_) {
-        const cached = await caches.match(req);
         return cached || new Response('<h1>Offline</h1><p>Riconnettiti per usare FitTracker.</p>', { headers: { 'Content-Type': 'text/html' } });
       }
     })());
@@ -80,7 +108,8 @@ self.addEventListener('fetch', (e) => {
       const cached = await caches.match(req);
       const fetchPromise = fetch(req).then(fresh => {
         if (fresh && fresh.ok) {
-          caches.open(CACHE_NAME).then(c => c.put(req, fresh.clone()));
+          const copy = fresh.clone(); // S160: subito, prima che la pagina consumi la risposta (se no il salvataggio falliva sempre)
+          e.waitUntil(caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {}));
         }
         return fresh;
       }).catch(() => null);
