@@ -29,6 +29,7 @@ w.__hkUseY();T('S160: «Usa Salute» sostituisce il valore di ieri',w.ST.life[dd
 T('S160: data senza orario scartata e segnalata',(q=>q.bad===true&&!q.gs[dd(1)])(w.__hkParse(`d=${d}T07:00:00+01:00;s=16;gs=${dd(1)}=16`)));
 T('S158: giorni non ISO segnalati',w.__hkParse(`d=${d};gs=22 dic 2026=8540`).bad===true&&w.__hkParse(`d=${d};s=1`).bad===false);
 [w.ST.h,w.ST.life,w.ST.hk]=JSON.parse(h0).map(v=>v||undefined);w.ST.life=w.ST.life||{};}
+T('S163: i dati si mostrano prima del salvataggio',!/await saveU\(\)/.test(src.slice(src.indexOf('__hkCheck'),src.indexOf('__hkCheck')+2500)));
 // import dal cloud
 w.AU.user=w.AU.user||'u1';
 const cloud={hkInbox:`d=${d}T07:30:00+01:00;w=85,6;s=8540;z=7,5`};w.DB={g:async()=>cloud,s:async()=>({ok:true})};
@@ -36,12 +37,12 @@ w.ST.hk={on:true};w.ST.h=(w.ST.h||[]).filter(h=>h.d!==d);
 w.__hkCheck().then(async()=>{
  T('peso, passi e sonno importati',w.ST.h.some(h=>h.d===d&&h.w===85.6)&&w.ST.life[d].steps===8540&&w.ST.life[d].sleep===7.5);
  w.ST.tab='home';w.render();const h=D.getElementById('hkHome');
- T('Home: esito «importati oggi» con i valori',!!h&&/Sincronizzato oggi alle/.test(h.textContent)&&/Peso 85,6 kg/.test(h.textContent)&&/Passi 8\.?540/.test(h.textContent)&&/85,6 kg/.test(h.textContent)&&/Sincronizza/.test(h.querySelector('.hkc-b').textContent));
+ T('Home: esito «importati oggi» con i valori',!!h&&/Sincronizzato oggi alle/.test(h.innerHTML)&&/Peso85,6kg/.test(h.textContent)&&/Passi8\.?540/.test(h.textContent)&&h.querySelectorAll('.hkx-t').length===3&&/Sincronizza/.test(h.querySelector('.hkc-b').textContent));
  const tags=[...D.querySelectorAll('#home-kpi .hk-src')].map(b=>b.closest('.hk-t').getAttribute('onclick'));
  T('Home: etichetta SALUTE su peso, passi e sonno importati',tags.length===3&&tags.some(x=>/'w'/.test(x))&&tags.some(x=>/steps/.test(x))&&tags.some(x=>/sleep/.test(x)),tags.join(','));
  w.ST.life[d].steps=9000;w.render();T('cambiato a mano: etichetta tolta solo lì',D.querySelectorAll('#home-kpi .hk-src').length===2);w.ST.life[d].steps=8540;
  w.ST.hk.d='2020-01-01';w.render();const h2=D.getElementById('hkHome');
- T('S157: Home: ultima sincronizzazione di un altro giorno, con pulsante Sincronizza',!!h2&&/Sincronizzato/.test(h2.textContent)&&/Sincronizza/.test(h2.querySelector('.hkc-b').textContent));
+ T('S157: Home: ultima sincronizzazione di un altro giorno, con pulsante Sincronizza',!!h2&&/Sincronizzato/.test(h2.innerHTML)&&/Sincronizza/.test(h2.querySelector('.hkc-b').textContent));
  { // S161
  const mk=(h,x)=>`d=${d}T${h}:00+01:00;w=;s=${x};z=`;const y1=(q=>{q.setDate(q.getDate()-1);return q.toISOString().slice(0,10);})(new Date(d+'T12:00:00'));
  w.ST.hk={on:true,raw:mk('07:04',16),d,s:16,at:1};w.ST.life[y1]={steps:1511};cloud.hkInbox=mk('07:25',29)+`;gs=${y1}T00:00:00+01:00=1898`;w.ST.hkInbox=null;
@@ -50,7 +51,7 @@ w.__hkCheck().then(async()=>{
  T('S161: registro per giorno',w.ST.hk.tag[y1].s===1898&&w.ST.hk.tag[d].s===29);
  const old=cloud.hkInbox;cloud.hkInbox=mk('07:10',5);await w.__hkCheck();T('S161: un invio più vecchio non sovrascrive',w.ST.life[d].steps===29);
  cloud.hkInbox=undefined;w.ST.hkInbox=mk('07:30',40);await w.__hkCheck();T('S161: invio arrivato con il login',w.ST.life[d].steps===40);
- w.ST.hk.wait=Date.now();await w.__hkCheck(true);T('S161: nessun invio nuovo → lo dice',/non ha inviato/.test(w.ST.hk.err)&&!w.__hkBusy());
+ w.ST.hk.wait=Date.now();await w.__hkCheck(true);T('S161: nessun invio nuovo → lo dice',w.ST.hk.err==='none'&&(w.ST.tab='home',w.render(),/Nessun dato nuovo/.test(D.querySelector('#hkHome .hkx-m').textContent)&&/Apri Comandi/.test(D.querySelector('#hkHome .hkx-m').textContent))&&!w.__hkBusy());
  cloud.hkInbox=`d=${d}T07:31:00+01:00;w=85,6;s=8540;z=7,5`;await w.__hkCheck();}
  T('S161: prima del primo salvataggio si legge l\'invio',/hkRead/.test(src)||/Promise\.race\(\[__hkCheck\(\)/.test(src));
  const n=w.ST.h.length;await w.__hkCheck();T('stesso invio non reimportato due volte',w.ST.h.length===n);
@@ -59,10 +60,10 @@ w.__hkCheck().then(async()=>{
  w.__hkPop();const pp=D.getElementById('hkPop');T('tocco: finestra con le istruzioni',!!pp&&/FitTracker Salute/.test(pp.textContent)&&!!pp.querySelector('.hkp-s'));
  w.__hkPop();T('ritocco / Chiudi: si chiude',!D.getElementById('hkPop'));
 w.ST.hk.on=false;w.__hkPop();let pp2=D.getElementById('hkPop');T('S157: da attivare: codice, comando iCloud, «Attiva e sincronizza», niente orari',!!pp2&&/icloud\.com\/shortcuts\/3e8ff33b/.test(pp2.innerHTML)&&/__hkCopy\('rt'\)/.test(pp2.innerHTML)&&/Attiva e sincronizza/.test(pp2.textContent)&&!pp2.querySelector('.hks-ch')&&!/Automazione/.test(pp2.textContent));w.__hkPop(true);
- w.ST.hk.on=true;w.ST.hk.d=d;w.ST.hk.at=Date.now();w.ST.hk.s=null;w.__hkPop();pp2=D.getElementById('hkPop');T('S157: attiva: ultima sincronizzazione, campi arrivati e mancanti, Sincronizza ora, Disattiva',!!pp2&&/Sincronizzato oggi/.test(pp2.textContent)&&/Peso 85,6/.test(pp2.textContent)&&/Passi nessun dato/.test(pp2.textContent)&&/Sincronizza ora/.test(pp2.textContent)&&!!pp2.querySelector('.hks-off')&&!/ORARI/.test(pp2.textContent));w.__hkPop(true);w.ST.hk.s=8540;
+ w.ST.hk.on=true;w.ST.hk.d=d;w.ST.hk.at=Date.now();w.ST.hk.s=null;w.__hkPop();pp2=D.getElementById('hkPop');T('S157: attiva: ultima sincronizzazione, campi arrivati e mancanti, Sincronizza ora, Disattiva',!!pp2&&/Sincronizzato oggi/.test(pp2.innerHTML)&&/Peso85,6/.test(pp2.textContent)&&pp2.querySelectorAll('.hkx-t.no').length===1&&/Sincronizza ora/.test(pp2.textContent)&&!!pp2.querySelector('.hks-off')&&!/ORARI/.test(pp2.textContent));w.__hkPop(true);w.ST.hk.s=8540;
  T('S155: orari conservati quando arrivano i dati',/Object\.assign\(ST\.hk,/.test(src.replace(/\s/g,'').replace('Object.assign(ST.hk,','Object.assign(ST.hk,'))||/Object\.assign\(ST\.hk,/.test(src));
  w.location={href:''};const r0=w.ST.hk.wait;w.__hkRetry();const t1=w.ST.hk.wait;w.__hkRetry();T('S155: sincronizza al massimo una volta al minuto',t1>0&&w.ST.hk.wait===t1&&w.__hkBusy());
- w.ST.tab='home';w.render();const hb=D.querySelector('#hkHome .hkc-b');T('S155: Home mostra «In corso…» e blocca il pulsante',!!hb&&hb.disabled&&/In corso/.test(hb.textContent)&&/Sincronizzazione in corso/.test(D.getElementById('hkHome').textContent));w.ST.hk.wait=0;
+ w.ST.tab='home';w.render();const hb=D.querySelector('#hkHome .hkc-b');T('S155: Home mostra «In corso…» e blocca il pulsante',!!hb&&hb.disabled&&/In corso/.test(hb.textContent)&&/Sincronizzazione in corso/.test(D.getElementById('hkHome').innerHTML)&&!!D.querySelector('#hkHome .hkx-p'));w.ST.hk.wait=0;
  w.ST.tab='set';w.ST.setView='integr';w.render();const tit=[...D.querySelectorAll('.content .card .bebas')].map(b=>b.textContent.trim());T('S155: Integrazioni senza i vecchi import di Salute, con «Esporta i tuoi dati»',!tit.some(t=>/APPLE HEALTH SYNC|^INTEGRAZIONI$/.test(t))&&!!D.getElementById('exSet')&&D.querySelectorAll('#exSet .exr').length>=3,tit.join('|'));
  T('salvataggio conserva l\'esito',/hk:\s*ST\.hk\s*\|\|\s*null/.test(src));
  console.log('feat150  ok='+ok+' fail='+fail);process.exit(fail?1:0);
