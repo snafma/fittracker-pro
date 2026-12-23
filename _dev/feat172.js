@@ -1,0 +1,32 @@
+// S172: ricette vere con dosi, suggerimento nel pasto, scelta per oggi, archivio in popup, creazione
+const file=process.argv[2]||'Index-SORGENTE.html';let ok=0,fail=0;const T=(n,c,x)=>{c?ok++:fail++;console.log((c?'✓':'✗ FAIL')+' '+n+(x!==undefined?' ['+x+']':''));};
+const w=require('./harness_lib')(file);w.save=()=>Promise.resolve();w.saveU=()=>Promise.resolve(true);w.confirm=()=>true;const D=w.document;w.ST.aWo=null;w.__autoRestoreDone=true;w.ST.p.nutritionOff=false;w.ST.p.intol=[];w.ST.p.diet='omnivore';w.ST.userRecipes=[];w.ST.nutri={};w.ST.lang='it';
+const d=w.currentDateStr,A=w.__rcAll(),tx=()=>{const o=D.getElementById('hkPop');return o?o.textContent.replace(/\s+/g,' '):'';};
+T('archivio: tutte con dosi, passaggi e inglese',A.length>=90&&A.length===w.RECIPE_DB.length&&A.every(R=>R.ing.length&&R.r.steps.length>1&&R.r.stepsEn.length===R.r.steps.length&&R.kcal>80&&R.kcal<800),A.length+'/'+w.RECIPE_DB.length+' '+w.RECIPE_DB.filter(r=>!A.some(a=>a.id===r.id)).map(r=>r.id));
+const tt=A.map(R=>R.r.t.toLowerCase());T('nessun titolo doppio',new Set(tt).size===tt.length);
+T('niente ricette finte',!A.some(R=>/mangia la banana|lava sotto|mangia con la buccia/i.test(R.r.steps.join(' '))));
+const cooks=[];for(const diet of ['omnivore','vegetarian','vegan'])for(const I of [[],['gluten'],['lactose'],['eggs'],['nuts'],['fish'],['gluten','lactose'],['soy']]){w.ST.p.diet=diet;w.ST.p.intol=I;for(const m of w.buildMeals({kcal:2200,prot:150,carb:200,fat:60},I,'m',true,diet,null,false,null,null))for(const o of m.opts){const r=w.findRecipeForOpt(o.lbl,m.id);if(!r){cooks.push(diet+I+m.id+o.lbl);continue}const R=w.__rcGet(r.id),bad=[...I];diet!=='omnivore'&&bad.push('meat','fish');diet==='vegan'&&bad.push('lactose','eggs','honey');if(bad.some(b=>R.fl.has(b)))cooks.push('NO '+diet+I+r.id);}}
+T('ogni pasto ha una ricetta adatta a dieta e intolleranze',!cooks.length,cooks.slice(0,6).join('; '));
+w.ST.p.diet='omnivore';w.ST.p.intol=[];w.ST.tab='diet';w.render();
+T('Dieta: ricetta suggerita in tutti i pasti, spuntini compresi',D.querySelectorAll('.rcx-r').length===5&&!/VEDI LA RICETTA COMPLETA/.test(D.getElementById('app').textContent),D.querySelectorAll('.rcx-r').length);
+T('archivio in fondo a Dieta',!!D.querySelector('.rcx-card'));
+w.__rcOpen('pra');T('popup: ricette per il pranzo con impostazioni',/RICETTE PER PRANZO/.test(tx())&&/Dieta e intolleranze/.test(tx())&&/Condividi le mie ricette/.test(tx())&&D.querySelectorAll('#rcL .rcx-l').length>20,D.querySelectorAll('#rcL .rcx-l').length);
+w.__rcType('salmone');const n1=D.querySelectorAll('#rcL .rcx-l').length;T('ricerca per ingrediente',n1>=1&&n1<4,n1);
+w.__rcShow('pra_pollo_riso','pra');const tg=w.buildMeals(w.calcMacrosForToday(),[],'m',w.isTodayRestDay(),'omnivore',w.ST.p.times).find(m=>m.id==='pra').kcal;
+T('scheda: ingredienti, macro, passaggi, pulsante',/INGREDIENTI/.test(tx())&&/PREPARAZIONE/.test(tx())&&/Usa oggi per pranzo/.test(tx())&&/petto di pollo/.test(tx())&&!/NaN|undefined/.test(tx()));
+w.__rcUse('pra');const c=D.getElementById('meal-pra').textContent;T('scelta per oggi: compare nel pasto con le sue dosi',/LA TUA RICETTA DI OGGI/.test(c)&&/petto di pollo/.test(c)&&!D.getElementById('hkPop'));
+const k=w.ST.p.recPick.m.pra,R=w.__rcGet('pra_pollo_riso');T('porzione adattata alle calorie del pasto',Math.abs(R.kcal*k.z-tg)<=Math.max(40,.03*tg)||k.z===1.6,Math.round(R.kcal*k.z)+' su '+tg);
+T('menù della settimana non toccato',!w.buildMeals(w.calcMacrosForToday(),[],'m',true,'omnivore',w.ST.p.times).some(m=>m.opts.some(o=>o.rc)));
+w.logMeal('pra',.3,2300,150,200,60,null);let N=w.ST.nutri[d];T('segnato: calorie e macro della ricetta',Math.abs(N.k-R.kcal*k.z)<2&&Math.abs(N.p-R.p*k.z)<2&&Math.abs(N.c-R.c*k.z)<2&&Math.abs(N.f-R.f*k.z)<2,[N.k,N.p,N.c,N.f].join());
+w.uncheckMeal('pra',.3,2300,150,200,60,null);T('annulla: torna a zero',N.k===0&&Math.abs(N.p)<1&&Math.abs(N.f)<1&&!N.logged.length,[N.k,N.p,N.c,N.f].join());
+w.__rcDrop('pra');T('torna al menù',!/LA TUA RICETTA DI OGGI/.test(D.getElementById('meal-pra').textContent));
+w.ST.p.recPick={d:'2020-01-01',m:{pra:{r:'pra_pollo_riso',z:1,on:true}}};w.ST.mealOpts.pra=9;w.render();T('il giorno dopo si riparte dal menù',!/LA TUA RICETTA/.test(D.getElementById('meal-pra').textContent)&&w.ST.mealOpts.pra===0);
+(async()=>{w.__rcNew('','cen');w.__rcSave();T('crea: chiede il nome',/Scrivi il nome/.test(D.getElementById('rcE').textContent));
+ w.__rcC('name','Pasta della nonna');w.__rcAdd('pasta_secca');w.__rcAdd('olio_evo');w.__rcG(0,'80');w.__rcG(1,'10');w.__rcC('steps','Cuoci\nServi');await w.__rcSave();const u=w.ST.userRecipes[0];
+ T('crea: calorie dagli ingredienti',u&&u.kcal===Math.round(w.foodById('pasta_secca').kcal*.8+90)&&u.steps.length===2&&u.mom==='e',u&&u.kcal);
+ T('dopo il salvataggio si apre la scheda',/PASTA DELLA NONNA/.test(tx())&&/Modifica/.test(tx()));w.__rcUse('cen');T('la tua ricetta nel pasto',/Pasta della nonna/.test(D.getElementById('meal-cen').textContent));
+ w.ST.userRecipes.push({id:'ur_old',name:'Vecchia',kcal:400,prot:30,carb:40,fat:10,slotPref:'pra',ingredients:['100g riso'],steps:[]});w.openMyRecipesSheet();T('le ricette vecchie restano',/Vecchia/.test(tx())&&/Pasta della nonna/.test(tx()));
+ w.__rcDel(u.id);T('eliminata anche dal pasto di oggi',!w.ST.p.recPick.m.cen&&w.ST.userRecipes.length===1);w.__hkPop(true);
+ w.ST.lang='en';w.render();w.__rcOpen('');const e1=tx();w.__rcShow('sp_mela_forno','sp1');const e2=tx();T('tutto in inglese',!/\b(ricett\w*|porzion\w*|ingredienti|cerca|passaggi|spuntino|mela|noci)\b/i.test(e2)&&/Search|Baked apple/.test(e1+e2)&&/BAKED APPLE/.test(e2),(e2.match(/\b(ricett\w*|porzion\w*|ingredienti|cerca|passaggi|spuntino|mela|noci)\b/i)||[]).join());
+ w.__hkPop(true);w.ST.lang='it';w.ST.tab='set';w.ST.setView='food';w.render();T('Configurazione apre lo stesso archivio',/__rcOpen\(''\)/.test(D.body.innerHTML));
+ console.log('feat172  ok='+ok+' fail='+fail);process.exit(fail?1:0);})();
